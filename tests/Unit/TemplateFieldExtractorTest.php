@@ -227,3 +227,46 @@ it('parses options with integer keys (sequential array)', function () {
 
     expect($fields['size']['options']['options'])->toBe(['small', 'medium', 'large']);
 });
+
+it('ignores PHP comments in options', function () {
+    $parser = app(TemplateFieldExtractor::class);
+
+    $content = <<<'BLADE'
+    @frankenRepeater(
+        'items', // don't trip over quotes, ) or ]
+        [
+            'label' => 'Items', # another comment
+            /* a block comment
+               with a [ and a ( */
+            'schema' => [
+                // ['name' => 'old', 'type' => 'text'],
+                ['name' => 'title', 'type' => 'text'],
+            ],
+        ]
+    )
+    @endFrankenRepeater
+    @frankenText('after')
+    BLADE;
+
+    $fields = $parser->parseContent($content);
+
+    expect($fields)->toHaveKeys(['items', 'after'])
+        ->and($fields['items']['options'])->toBe([
+            'label'  => 'Items',
+            'schema' => [['name' => 'title', 'type' => 'text']],
+        ]);
+});
+
+it('keeps comment markers and parentheses that are inside strings', function () {
+    $parser = app(TemplateFieldExtractor::class);
+
+    $content = <<<'BLADE'
+    @frankenUrl('link', ['default' => 'https://example.com/#top', 'label' => 'It\'s a link :)', 'placeholder' => "/* any */"])
+    BLADE;
+
+    expect($parser->parseContent($content)['link']['options'])->toBe([
+        'default'     => 'https://example.com/#top',
+        'label'       => "It's a link :)",
+        'placeholder' => '/* any */',
+    ]);
+});

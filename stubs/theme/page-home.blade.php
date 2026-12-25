@@ -38,7 +38,7 @@
                         [
                             'class' => 'mx-auto max-h-64 rounded-lg shadow-xl',
                         ]
-)
+                    )
 
                     {{-- Electric headline with toxic green glow effect --}}
                     <h1 class="mb-8 bg-gradient-to-r from-lime-400 via-emerald-300 to-cyan-400 bg-clip-text text-5xl leading-tight font-extrabold tracking-tight text-transparent drop-shadow-[0_0_30px_rgba(163,230,53,0.5)] md:text-6xl lg:text-7xl xl:text-8xl">
@@ -50,7 +50,7 @@
                                 'default'   => 'Welcome to FrankenCMS',
                                 'maxLength' => 100,
                             ]
-)
+                        )
                     </h1>
 
                     {{-- Subtitle with eerie glow --}}
@@ -63,7 +63,7 @@
                                 'rows'      => 2,
                                 'maxLength' => 200,
                             ]
-)
+                        )
                     </p>
 
                     {{-- Electric CTA buttons with lightning bolt energy --}}
@@ -115,7 +115,7 @@
                                 'default'   => 'Features',
                                 'maxLength' => 50,
                             ]
-)
+                        )
                     </h2>
 
                     <p class="mx-auto mb-12 max-w-3xl text-lg leading-relaxed text-emerald-200/80 md:text-xl lg:text-2xl">
@@ -126,7 +126,7 @@
                                 'default' => 'Everything you need to build amazing websites',
                                 'rows'    => 2,
                             ]
-)
+                        )
                     </p>
 
                     @frankenMediaImage(
@@ -134,7 +134,7 @@
                         [
                             'class' => 'mx-auto rounded-lg shadow-xl',
                         ]
-)
+                    )
                 </div>
 
                 {{-- Feature cards grid with electric hover effects --}}
@@ -145,20 +145,15 @@
                         [
                             'label'  => 'Feature Items',
                             'schema' => [
-                                // Simple array definition (recommended for most cases)
                                 ['name' => 'icon', 'type' => 'text', 'label' => 'Icon (emoji)', 'default' => '🚀'],
                                 ['name' => 'title', 'type' => 'text', 'label' => 'Title', 'required' => true],
                                 ['name' => 'description', 'type' => 'textarea', 'label' => 'Description', 'rows' => 2],
-                                // Or use full Filament classes when you need advanced features:
-                                // \Filament\Forms\Components\TextInput::make('icon')->label('Icon (emoji)')->default('🚀'),
-                                // \Filament\Forms\Components\TextInput::make('title')->label('Title')->required(),
-                                // \Filament\Forms\Components\Textarea::make('description')->label('Description')->rows(2),
                             ],
                             'defaultItems' => 3,
                             'collapsible'  => true,
-                            'itemLabel'    => fn ($state) => $state['title'] ?? 'Feature',
+                            'itemLabel'    => 'title',
                         ]
-)
+                    )
                         <div class="group relative rounded-2xl border border-emerald-500/20 bg-gradient-to-br from-slate-900 to-slate-800 p-8 shadow-lg shadow-emerald-500/10 transition-all duration-300 hover:-translate-y-2 hover:border-lime-400/50 hover:shadow-2xl hover:shadow-lime-500/30">
                             {{-- Electric energy gradient that appears on hover --}}
                             <div class="absolute inset-0 rounded-2xl bg-gradient-to-br from-lime-500/5 to-cyan-500/5 opacity-0 transition-opacity duration-300 group-hover:opacity-100"></div>
@@ -216,7 +211,7 @@
                                 'default'   => 'Ready to get started?',
                                 'maxLength' => 100,
                             ]
-)
+                        )
                     </h2>
 
                     {{-- CTA description with toxic glow --}}
@@ -228,7 +223,7 @@
                                 'default' => 'Join thousands of developers building amazing websites with FrankenCMS',
                                 'rows'    => 2,
                             ]
-)
+                        )
                     </p>
 
                     {{-- High-voltage CTA button with electric pulse --}}

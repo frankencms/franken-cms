@@ -82,3 +82,30 @@ it('applies options from array definition', function () {
 
     expect($field)->toBeInstanceOf(Field::class);
 });
+
+it('labels repeater items from the schema field named in itemLabel', function () {
+    $repeater = app(FilamentFieldSchemaBuilder::class)->buildSchemaField([
+        'name'      => 'members',
+        'type'      => 'repeater',
+        'schema'    => [['name' => 'name', 'type' => 'text']],
+        'itemLabel' => 'name',
+    ]);
+
+    $itemLabel = (new ReflectionProperty($repeater, 'itemLabel'))->getValue($repeater);
+
+    expect($itemLabel)->toBeInstanceOf(Closure::class)
+        ->and($itemLabel(['name' => 'Igor']))->toBe('Igor')
+        ->and($itemLabel(['name' => null]))->toBeNull()
+        ->and($itemLabel([]))->toBeNull();
+});
+
+it('keeps an itemLabel that is not a schema field as fixed text', function () {
+    $repeater = app(FilamentFieldSchemaBuilder::class)->buildSchemaField([
+        'name'      => 'members',
+        'type'      => 'repeater',
+        'schema'    => [['name' => 'name', 'type' => 'text']],
+        'itemLabel' => 'Team member',
+    ]);
+
+    expect((new ReflectionProperty($repeater, 'itemLabel'))->getValue($repeater))->toBe('Team member');
+});

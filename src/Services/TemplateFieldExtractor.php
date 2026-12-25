@@ -90,29 +90,41 @@ class TemplateFieldExtractor
     }
 
     /**
-     * Extract content between balanced parentheses
+     * Extract content between balanced parentheses, leaving out PHP comments
+     *
+     * Quoted strings are copied as they are, so parentheses and comment
+     * markers inside them (e.g. 'https://...') have no special meaning.
      */
     protected function extractBalancedParentheses(string $content, int $startPos): ?string
     {
+        $pattern = <<<'REGEX'
+            ~\G(?:
+                (?<string>'(?:[^'\\]|\\.)*+'|"(?:[^"\\]|\\.)*+")
+              | (?<comment>//[^\r\n]*+|\#[^\r\n]*+|/\*.*?\*/)
+              | (?<other>.)
+            )~xsS
+            REGEX;
+
         $depth = 1;
         $length = strlen($content);
         $result = '';
+        $pos = $startPos;
 
-        for ($i = $startPos; $i < $length; $i++) {
-            $char = $content[$i];
+        while ($pos < $length && preg_match($pattern, $content, $match, PREG_UNMATCHED_AS_NULL, $pos)) {
+            $pos += strlen($match[0]);
 
-            if ($char === '(') {
-                $depth++;
-                $result .= $char;
-            } elseif ($char === ')') {
-                $depth--;
-                if ($depth === 0) {
-                    return $result;
-                }
-                $result .= $char;
-            } else {
-                $result .= $char;
+            if ($match['comment'] !== null) {
+                $result .= ' ';
+                continue;
             }
+
+            if ($match['other'] === '(') {
+                $depth++;
+            } elseif ($match['other'] === ')' && --$depth === 0) {
+                return $result;
+            }
+
+            $result .= $match[0];
         }
 
         return null; // Unbalanced parentheses
@@ -270,6 +282,7 @@ class TemplateFieldExtractor
      * Parse the options array from the directive without using eval()
      *
      * Handles: quoted strings, numbers, booleans, null, and nested arrays.
+     * Comments have already been removed by extractBalancedParentheses().
      * Throws on closures, function calls, or other PHP expressions.
      */
     protected function parseOptions(string $optionsString): array

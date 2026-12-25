@@ -19,7 +19,7 @@
                                 'default'   => 'About FrankenCMS',
                                 'maxLength' => 100,
                             ]
-)
+                        )
                     </h1>
 
                     <p class="text-xl text-emerald-200/90">
@@ -30,7 +30,7 @@
                                 'default'   => 'Building the future of content management, one feature at a time',
                                 'maxLength' => 200,
                             ]
-)
+                        )
                     </p>
                 </div>
             </div>
@@ -48,7 +48,7 @@
                                 'default'   => 'Our Mission',
                                 'maxLength' => 100,
                             ]
-)
+                        )
                     </h2>
 
                     <div class="prose prose-lg prose-invert prose-headings:bg-gradient-to-r prose-headings:from-lime-400 prose-headings:to-emerald-400 prose-headings:bg-clip-text prose-headings:text-transparent prose-p:text-emerald-200/80 prose-strong:text-lime-400 prose-a:text-cyan-400 hover:prose-a:text-cyan-300 mx-auto">
@@ -58,7 +58,7 @@
                                 'label'   => 'Mission Content',
                                 'default' => '<p>FrankenCMS is a modern content management system built on Laravel 12 and FilamentPHP. We believe that managing content should be intuitive, powerful, and enjoyable.</p><p>Our mission is to provide developers and content creators with a CMS that combines the flexibility of Laravel with the elegance of FilamentPHP, creating an unmatched content management experience.</p>',
                             ]
-)
+                        )
                     </div>
                 </div>
             </div>
@@ -76,7 +76,7 @@
                                 'default'   => 'Our Story',
                                 'maxLength' => 100,
                             ]
-)
+                        )
                     </h2>
 
                     <div class="prose prose-lg prose-invert prose-headings:bg-gradient-to-r prose-headings:from-lime-400 prose-headings:to-emerald-400 prose-headings:bg-clip-text prose-headings:text-transparent prose-p:text-lime-100/80 prose-strong:text-emerald-400 prose-a:text-cyan-400 hover:prose-a:text-cyan-300 mx-auto">
@@ -86,7 +86,7 @@
                                 'label'   => 'Story Content',
                                 'default' => '<p>FrankenCMS was born from a simple idea: content management doesn\'t have to be complicated. We saw developers struggling with bloated CMSs that were either too restrictive or too complex.</p><p>By combining Laravel\'s robust framework with FilamentPHP\'s beautiful admin interface, we created a CMS that\'s both powerful and delightful to use. Our custom field directive system eliminates the need for complex custom field configurations, making content management truly intuitive.</p>',
                             ]
-)
+                        )
                     </div>
                 </div>
             </div>
@@ -104,7 +104,7 @@
                                 'default'   => 'Our Values',
                                 'maxLength' => 100,
                             ]
-)
+                        )
                     </h2>
 
                     <div class="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
@@ -119,9 +119,9 @@
                                 ],
                                 'defaultItems' => 6,
                                 'collapsible'  => true,
-                                'itemLabel'    => fn ($state) => $state['title'] ?? 'Value',
+                                'itemLabel'    => 'title',
                             ]
-)
+                        )
                             <div class="group text-center">
                                 <div class="mb-4 flex justify-center">
                                     <div class="flex h-16 w-16 items-center justify-center rounded-full bg-gradient-to-br from-lime-400 to-emerald-500 text-3xl shadow-[0_0_20px_rgba(163,230,53,0.5)] ring-2 ring-emerald-400/30 transition-all duration-300 group-hover:scale-110 group-hover:shadow-[0_0_30px_rgba(163,230,53,0.7)]">
@@ -151,7 +151,7 @@
                                 'default'   => 'Meet the Team',
                                 'maxLength' => 100,
                             ]
-)
+                        )
                     </h2>
 
                     <p class="mb-12 text-center text-emerald-200/70">
@@ -162,7 +162,7 @@
                                 'default'   => 'The people behind FrankenCMS',
                                 'maxLength' => 200,
                             ]
-)
+                        )
                     </p>
 
                     <div class="grid gap-8 md:grid-cols-2 lg:grid-cols-4">
@@ -178,9 +178,9 @@
                                 ],
                                 'defaultItems' => 4,
                                 'collapsible'  => true,
-                                'itemLabel'    => fn ($state) => $state['name'] ?? 'Team Member',
+                                'itemLabel'    => 'name',
                             ]
-)
+                        )
                             <div class="text-center">
                                 <div class="mb-4 flex justify-center">
                                     <div class="h-32 w-32 overflow-hidden rounded-full bg-gradient-to-br from-slate-800 to-slate-700 shadow-[0_0_20px_rgba(163,230,53,0.3)] ring-2 ring-emerald-500/30"></div>
@@ -234,7 +234,7 @@
                                 'default'   => 'Want to join our team?',
                                 'maxLength' => 100,
                             ]
-)
+                        )
                     </h2>
 
                     <p class="mb-8 text-lg text-emerald-200/90">
@@ -245,7 +245,7 @@
                                 'default' => 'We\'re always looking for talented people who share our passion for building great software.',
                                 'rows'    => 2,
                             ]
-)
+                        )
                     </p>
 
                     @frankenUrl('cta.button_url', ['label' => 'CTA Button URL', 'default' => '/contact'])

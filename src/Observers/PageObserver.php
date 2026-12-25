@@ -12,7 +12,7 @@ class PageObserver
     public function creating(Page $post): void
     {
         if (! $post->post_author_id) {
-            $post->post_author_id = auth()->user()->id;
+            $post->post_author_id = auth()->id();
         }
 
         // Auto-fill route_name from hierarchical path if not provided
