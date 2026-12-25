@@ -3,6 +3,8 @@
 use FrankenCms\Models\Post;
 use FrankenCms\Services\ContentResolver;
 use FrankenCms\Settings\ReadingSettings;
+use Illuminate\Support\Facades\File;
+use Illuminate\Support\Facades\View;
 use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 
 beforeEach(function () {
@@ -63,4 +65,53 @@ it('extractSlugFromPostPath extracts slug correctly', function () {
 
     expect($resolver->extractSlugFromPostPath('blog/my-post'))->toBe('my-post')
         ->and($resolver->extractSlugFromPostPath('blog/2024/01/my-post'))->toBe('2024/01/my-post');
+});
+
+describe('page paths', function () {
+    beforeEach(function () {
+        $this->viewPath = sys_get_temp_dir() . '/franken-resolver-' . uniqid();
+        File::ensureDirectoryExists($this->viewPath . '/resolver-theme');
+        File::put($this->viewPath . '/resolver-theme/page-home.blade.php', 'Page {{ $page->id }}');
+        View::addLocation($this->viewPath);
+        config()->set('franken-cms.theme_folder', 'resolver-theme');
+
+        $this->insertContent = fn (array $attributes): int => Post::withoutGlobalScopes()->insertGetId([
+            'post_title'        => 'Content',
+            'post_status'       => 'published',
+            'post_type'         => 'page',
+            'post_published_at' => now()->subDay(),
+            'created_at'        => now(),
+            'updated_at'        => now(),
+            ...$attributes,
+        ]);
+    });
+
+    afterEach(fn () => File::deleteDirectory($this->viewPath));
+
+    it('returns a 404 for a post requested without the blog prefix', function () {
+        ($this->insertContent)(['post_slug' => 'live-post', 'post_type' => 'post']);
+
+        $this->get('/live-post')->assertNotFound();
+    });
+
+    it('returns a 404 for a post requested beneath a page', function () {
+        $pageId = ($this->insertContent)(['post_slug' => 'about']);
+        ($this->insertContent)(['post_slug' => 'live-post', 'post_type' => 'post', 'parent_id' => $pageId]);
+
+        $this->get('/about/live-post')->assertNotFound();
+    });
+
+    it('resolves the page when a post shares its slug', function () {
+        ($this->insertContent)(['post_slug' => 'shared', 'post_type' => 'post']);
+        $pageId = ($this->insertContent)(['post_slug' => 'shared']);
+
+        $this->get('/shared')->assertOk()->assertSee("Page {$pageId}");
+    });
+
+    it('still resolves nested pages', function () {
+        $parentId = ($this->insertContent)(['post_slug' => 'about']);
+        $childId = ($this->insertContent)(['post_slug' => 'team', 'parent_id' => $parentId]);
+
+        $this->get('/about/team')->assertOk()->assertSee("Page {$childId}");
+    });
 });

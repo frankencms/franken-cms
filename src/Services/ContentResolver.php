@@ -85,8 +85,7 @@ readonly class ContentResolver
         if (count($segments) === 1) {
             // Simple single-level page
             // Eager load parent for breadcrumb support (prevents N+1 if ancestors() is called)
-            $page = Page::withoutGlobalScopes()
-                ->with('parent')
+            $page = Page::with('parent')
                 ->where('post_slug', $path)
                 ->where('post_status', PostStatus::PUBLISH)
                 ->firstOrFail();
@@ -124,8 +123,7 @@ readonly class ContentResolver
         $currentPage = null;
 
         foreach ($segments as $slug) {
-            $query = Page::withoutGlobalScopes()
-                ->where('post_slug', $slug)
+            $query = Page::where('post_slug', $slug)
                 ->where('post_status', PostStatus::PUBLISH);
 
             if ($currentParentId === null) {
