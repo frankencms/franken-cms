@@ -63,6 +63,16 @@ it('serves every example page and post', function () {
     }
 });
 
+it('uses the example button links without printing them on the page', function () {
+    seedExampleContent();
+
+    $this->get('/')
+        ->assertSee('href="#features"', false)
+        ->assertSee('href="#about"', false)
+        ->assertDontSeeText('#features')
+        ->assertDontSeeText('#about');
+});
+
 it('selects the example home and blog pages in the reading settings', function () {
     seedExampleContent();
 

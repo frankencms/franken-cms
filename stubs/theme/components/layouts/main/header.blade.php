@@ -5,7 +5,11 @@
     $siteName = $settings->title ?? config('app.name');
 @endphp
 
-<header class="border-b border-emerald-500/30 bg-slate-950 shadow-lg shadow-emerald-500/20">
+<header
+    x-data="{ mobileMenuOpen: false }"
+    @keydown.escape.window="mobileMenuOpen = false"
+    class="border-b border-emerald-500/30 bg-slate-950 shadow-lg shadow-emerald-500/20"
+>
     <nav class="container mx-auto px-4">
         <div class="flex h-16 items-center justify-between">
             {{-- Logo / Site Name with electric gradient --}}
@@ -21,20 +25,18 @@
 
             {{-- Navigation Menu with electric accents --}}
             <div class="hidden items-center gap-6 md:flex">
-                {{-- Example using FrankenCMS @menu directive or global components --}}
+                {{-- Example using FrankenCMS @frankenMenu directive or global components --}}
                 {{-- Option 1: Use global nav component (if available) --}}
                 {{-- <x-nav.main /> --}}
 
-                {{-- Option 2: Use @menu directive --}}
+                {{-- Option 2: Use the @frankenMenu directive to show a menu managed in the admin --}}
                 {{--
-                    @menu('main-navigation')
-                    @foreach ($menuItems as $item)
+                    @frankenMenu('main-navigation')
                     <x-theme::menu-item
-                    :item="$item"
+                    :item="$menuItem"
                     class="text-sm font-medium text-emerald-200/90 transition-all duration-200 hover:text-lime-400 hover:drop-shadow-[0_0_8px_rgba(163,230,53,0.5)]"
                     />
-                    @endforeach
-                    @endmenu
+                    @endFrankenMenu
                 --}}
 
                 {{-- Option 3: Hardcoded links (for template portability) --}}
@@ -74,9 +76,11 @@
                     type="button"
                     class="rounded-md p-2 text-lime-400 transition-all duration-200 hover:bg-emerald-500/20 hover:text-cyan-400 hover:shadow-lg hover:shadow-lime-500/30"
                     @click="mobileMenuOpen = ! mobileMenuOpen"
-                    x-data="{ mobileMenuOpen: false }"
+                    :aria-expanded="mobileMenuOpen.toString()"
+                    aria-expanded="false"
+                    aria-controls="mobile-menu"
                 >
-                    <span class="sr-only">Open menu</span>
+                    <span class="sr-only">Toggle menu</span>
                     <svg class="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path
                             stroke-linecap="round"
@@ -90,7 +94,7 @@
         </div>
 
         {{-- Mobile Menu with laboratory dark theme --}}
-        <div class="md:hidden" x-data="{ mobileMenuOpen: false }" x-show="mobileMenuOpen" x-cloak>
+        <div id="mobile-menu" class="md:hidden" x-show="mobileMenuOpen" style="display: none">
             <div class="space-y-1 border-t border-emerald-500/30 bg-slate-900 pt-2 pb-3 shadow-inner shadow-emerald-500/10">
                 <a
                     href="/"
