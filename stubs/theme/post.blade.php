@@ -189,7 +189,10 @@
                                                 aria-label="{{ $socialLink['label'] }}"
                                             >
                                                 @if ($socialLink['icon'])
-                                                    <x-dynamic-component :component="$socialLink['icon']" class="size-4" />
+                                                    <x-dynamic-component
+                                                        :component="$socialLink['icon']"
+                                                        class="size-4"
+                                                    />
                                                 @endif
 
                                                 {{ $socialLink['label'] }}
