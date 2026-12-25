@@ -17,6 +17,9 @@ beforeEach(function () {
 test('generates content via streaming and advances to the review step', function () {
     CmsAgent::fake(['A full generated blog post body about coffee brewing.']);
 
+    // Livewire streams chunks straight to output, which PHPUnit otherwise flags as risky
+    $this->expectOutputRegex('/"name":"generatedContent"/');
+
     Livewire::test(BlogPostWizard::class)
         ->set('currentTitle', 'Coffee Brewing')
         ->set('focus', 'french press technique')
