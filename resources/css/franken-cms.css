@@ -19,8 +19,3 @@
 .fi-fo-rich-editor .ProseMirror figure[data-type="enhanced-image"] .enhanced-image-attribution:before {
     content: "📷 ";
 }
-
-/* Editor-specific styles */
-.fi-fo-rich-editor .ProseMirror figure[data-type="enhanced-image"].ProseMirror-selectednode {
-    @apply ring-2 ring-primary-500 rounded-lg;
-}

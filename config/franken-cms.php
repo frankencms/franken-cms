@@ -112,12 +112,9 @@ return [
     | Users can enter either a username or full URL. Usernames are automatically
     | converted to full URLs using the url_pattern.
     |
-    | To add custom platforms or override defaults, add entries here.
-    | The defaults (Twitter, GitHub, LinkedIn, etc.) are provided by
-    | SocialLinksService if this config key is not set.
-    |
-    | Default icons use Lucide (lucide-*). Install with:
-    |   composer require mallardduck/blade-lucide-icons
+    | The defaults come from the daikazu/social-links package, plus a few
+    | platforms it does not include yet. Updating that package adds its new
+    | platforms automatically. Setting this key replaces all the defaults.
     |
     | Example custom platform:
     |   'myplatform' => [

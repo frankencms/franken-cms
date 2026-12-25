@@ -14,9 +14,11 @@ async function compile(options) {
 async function buildCSS() {
     console.log('Building CSS files...')
     try {
-        const { stdout, stderr } = await execAsync('postcss resources/css/filament-focal-point-picker.css -o resources/dist/filament-focal-point-picker.css')
-        if (stdout) console.log(stdout)
-        if (stderr) console.error(stderr)
+        for (const file of ['filament-focal-point-picker.css', 'filament-enhanced-image.css']) {
+            const { stdout, stderr } = await execAsync(`postcss resources/css/${file} -o resources/dist/${file}`)
+            if (stdout) console.log(stdout)
+            if (stderr) console.error(stderr)
+        }
         console.log('CSS build complete!')
     } catch (error) {
         console.error('CSS build failed:', error.message)

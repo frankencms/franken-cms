@@ -4,6 +4,7 @@ namespace FrankenCms\Tests;
 
 use BladeUI\Heroicons\BladeHeroiconsServiceProvider;
 use BladeUI\Icons\BladeIconsServiceProvider;
+use Daikazu\SocialLinks\SocialLinksServiceProvider;
 use Filament\Actions\ActionsServiceProvider;
 use Filament\FilamentServiceProvider;
 use Filament\Forms\FormsServiceProvider;
@@ -20,6 +21,7 @@ use Illuminate\Database\Eloquent\Factories\Factory;
 use Laravel\Ai\AiServiceProvider;
 use Laravel\Head\HeadServiceProvider;
 use Livewire\LivewireServiceProvider;
+use MallardDuck\LucideIcons\BladeLucideIconsServiceProvider;
 use Orchestra\Testbench\TestCase as Orchestra;
 use Spatie\LaravelSettings\LaravelSettingsServiceProvider;
 use Spatie\MediaLibrary\MediaCollections\Models\Media;
@@ -86,6 +88,8 @@ class TestCase extends Orchestra
             // error bags for any Livewire component rendered in tests.
             BladeIconsServiceProvider::class,
             BladeHeroiconsServiceProvider::class,
+            BladeLucideIconsServiceProvider::class,
+            SocialLinksServiceProvider::class,
             FilamentServiceProvider::class,
             ActionsServiceProvider::class,
             FormsServiceProvider::class,

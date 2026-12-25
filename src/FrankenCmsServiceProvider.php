@@ -64,6 +64,7 @@ use FrankenCms\View\Components\CmsField;
 use FrankenCms\View\Components\CmsPost;
 use FrankenCms\View\Components\OgImage as OgImageComponent;
 use FrankenCms\View\Composers\FrankenFieldComposer;
+use Illuminate\Contracts\View\View as ViewContract;
 use Illuminate\Foundation\Console\AboutCommand;
 use Illuminate\Routing\Route as RoutingRoute;
 use Illuminate\Support\Facades\Blade;
@@ -289,6 +290,11 @@ class FrankenCmsServiceProvider extends PackageServiceProvider
             )
                 ->loadedOnRequest(),
 
+            Css::make(
+                id: 'filament-enhanced-image',
+                path: __DIR__ . '/../resources/dist/filament-enhanced-image.css'
+            ),
+
         ], 'frankencms/franken-cms');
 
     }
@@ -368,6 +374,18 @@ class FrankenCmsServiceProvider extends PackageServiceProvider
         // Register social links directives using provider
         $socialLinksProvider = new SocialLinksDirectiveProvider;
         $socialLinksProvider->register();
+
+        // Expose the social-links icon views as components, e.g. <x-franken-social-icon::github class="size-4" />
+        Blade::anonymousComponentNamespace('social-links::icons', SocialLinksService::ICON_PREFIX);
+
+        // Those views read their classes from $classes and set no fill of their own
+        View::composer('social-links::icons.*', function (ViewContract $view): void {
+            $data = $view->getData();
+
+            if (! array_key_exists('classes', $data)) {
+                $view->with('classes', ['fill-current', $data['class'] ?? '']);
+            }
+        });
 
         // <a href="{{ $url }}" @frankenNavigate($url)> adds wire:navigate when enabled
         Blade::directive('frankenNavigate', function (string $expression) {

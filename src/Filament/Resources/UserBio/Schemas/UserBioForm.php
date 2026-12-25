@@ -109,12 +109,12 @@ class UserBioForm
                                     ->helperText('Enter a username (e.g., @johndoe) or full URL')
                                     ->required()
                                     ->rules([
-                                        fn (): Closure => function (string $attribute, mixed $value, Closure $fail): void {
+                                        fn ($get): Closure => function (string $attribute, mixed $value, Closure $fail) use ($get): void {
                                             if (empty($value)) {
                                                 return;
                                             }
                                             $service = app(SocialLinksService::class);
-                                            $result = $service->validateValue('', (string) $value);
+                                            $result = $service->validateValue((string) $get('platform'), (string) $value);
                                             if ($result !== true) {
                                                 $fail($result);
                                             }

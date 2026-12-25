@@ -31,8 +31,8 @@ class SocialLinksDirectiveProvider
      *   - platform: The platform key (e.g., 'twitter', 'github')
      *   - value: The original value entered (username or full URL)
      *   - url: The resolved full URL
-     *   - label: Human-readable platform name (e.g., 'Twitter / X')
-     *   - icon: Blade Icons component name (e.g., 'fab-x-twitter')
+     *   - label: Human-readable platform name (e.g., 'GitHub')
+     *   - icon: Blade component name, for <x-dynamic-component :component="$socialLink['icon']" />
      */
     protected function registerSocialLinksDirective(): void
     {

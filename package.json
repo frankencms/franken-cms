@@ -9,14 +9,14 @@
     },
     "devDependencies": {
         "@awcodes/filament-plugin-purge": "^1.1.2",
-        "@tiptap/core": "^3.29.2",
-        "cssnano": "^6.1.2",
-        "esbuild": "^0.25.12",
-        "postcss": "^8.5.25",
-        "postcss-cli": "^10.1.0",
-        "postcss-nesting": "^13.0.2",
-        "prettier": "^3.9.6",
-        "prettier-plugin-blade": "^3.2.2",
+        "@tiptap/core": "^3.35.3",
+        "cssnano": "^10.2.0",
+        "esbuild": "^0.28.2",
+        "postcss": "^8.5.35",
+        "postcss-cli": "^12.0.0",
+        "postcss-nesting": "^14.0.3",
+        "prettier": "^3.10.3",
+        "prettier-plugin-blade": "^3.3.3",
         "prettier-plugin-tailwindcss": "^0.8.1"
     }
 }

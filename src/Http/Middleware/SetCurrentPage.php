@@ -154,8 +154,7 @@ class SetCurrentPage
         $currentPage = null;
 
         foreach ($segments as $slug) {
-            $query = Page::withoutGlobalScopes()
-                ->where('post_slug', $slug)
+            $query = Page::where('post_slug', $slug)
                 ->where('post_status', PostStatus::PUBLISH);
 
             if ($currentParentId === null) {

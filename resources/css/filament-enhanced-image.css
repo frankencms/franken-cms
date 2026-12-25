@@ -1,0 +1,11 @@
+/*
+ * Selection highlight for enhanced images in the rich editor.
+ *
+ * Plain CSS only: this file is compiled without Tailwind, so `@apply` is unavailable.
+ * It is not tied to editor focus, so the image stays marked while its edit modal is open.
+ */
+.fi-fo-rich-editor .tiptap figure[data-type="enhanced-image"].ProseMirror-selectednode > img {
+    border-radius: 0.5rem;
+    outline: 3px solid var(--primary-500);
+    outline-offset: 4px;
+}

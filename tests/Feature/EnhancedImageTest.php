@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 use Filament\Actions\Action;
 use Filament\Forms\Components\RichEditor\RichEditorTool;
+use Filament\Support\Assets\Css;
+use Filament\Support\Facades\FilamentAsset;
 use FrankenCms\Filament\Plugins\RichEditor\EnhancedImagePlugin;
 
 it('enhanced image plugin exists and is properly configured', function () {
@@ -36,4 +38,13 @@ it('enhanced image plugin provides editor actions', function () {
     expect($actions)->toBeArray()
         ->and($actions)->not->toBeEmpty()
         ->and($actions[0])->toBeInstanceOf(Action::class);
+});
+
+it('registers the enhanced image selection styles in the panel', function () {
+    $style = collect(FilamentAsset::getStyles(['frankencms/franken-cms']))
+        ->first(fn (Css $style): bool => $style->getId() === 'filament-enhanced-image');
+
+    expect($style)->not->toBeNull()
+        ->and($style->isLoadedOnRequest())->toBeFalse()
+        ->and(file_get_contents($style->getPath()))->toContain('.ProseMirror-selectednode');
 });
