@@ -150,7 +150,7 @@ describe('UserBio Social Links (New Format)', function () {
 
         expect($links)->toHaveCount(2);
         expect($links[0]['platform'])->toBe('twitter');
-        expect($links[0]['url'])->toBe('https://twitter.com/johndoe');
+        expect($links[0]['url'])->toBe('https://x.com/johndoe');
         expect($links[1]['platform'])->toBe('github');
         expect($links[1]['url'])->toBe('https://github.com/johndoe');
     });
@@ -171,8 +171,8 @@ describe('UserBio Social Links (New Format)', function () {
 
         $links = $bio->getSocialLinks();
 
-        expect($links[0]['label'])->toBe('Twitter / X');
-        expect($links[0]['icon'])->toBe('lucide-twitter');
+        expect($links[0]['label'])->toBe('Twitter');
+        expect($links[0]['icon'])->toBe('franken-social-icon::twitter');
     });
 
     it('hasSocialLinks returns true when links exist', function () {
@@ -239,7 +239,7 @@ describe('UserBio Social Links (New Format)', function () {
             ],
         ]);
 
-        expect($bio->getSocialLink('twitter'))->toBe('https://twitter.com/johndoe');
+        expect($bio->getSocialLink('twitter'))->toBe('https://x.com/johndoe');
         expect($bio->getSocialLink('github'))->toBe('https://github.com/johndoe');
         expect($bio->getSocialLink('linkedin'))->toBeNull();
     });

@@ -21,6 +21,7 @@
     "require": {
         "php": "^8.3",
         "daikazu/breadcrumbs": "^1.1",
+        "daikazu/social-links": "^1.3.1",
         "filament/filament": "^v5.0.0",
         "filament/spatie-laravel-media-library-plugin": "^v5.0.0",
         "filament/spatie-laravel-settings-plugin": "^v5.0.0",
@@ -28,7 +29,7 @@
         "illuminate/support": "^13.0",
         "laravel/head": "^0.4.0",
         "league/html-to-markdown": "^5.1.1",
-        "mallardduck/blade-lucide-icons": "^1.26",
+        "mallardduck/blade-lucide-icons": "^1.26 || ^2.0",
         "spatie/laravel-medialibrary": "^11.17.8",
         "spatie/laravel-package-tools": "^1.92.7"
     },

@@ -4,8 +4,15 @@ declare(strict_types=1);
 
 namespace FrankenCms\Services;
 
+use Daikazu\SocialLinks\Enums\SocialNetwork;
+
 class SocialLinksService
 {
+    /**
+     * Blade component prefix that exposes the daikazu/social-links icon views.
+     */
+    public const string ICON_PREFIX = 'franken-social-icon';
+
     /**
      * Get all configured social platforms
      *
@@ -66,8 +73,17 @@ class SocialLinksService
             return null;
         }
 
+        // Platforms without a URL of their own (e.g. website, donate) only accept full URLs
+        if ($this->requiresFullUrl($config['url_pattern'])) {
+            return null;
+        }
+
         // Clean the username (remove @ prefix if present)
         $username = ltrim($value, '@');
+
+        if (str_starts_with($config['url_pattern'], 'tel:')) {
+            $username = (string) preg_replace('/[^\d+]/', '', $username);
+        }
 
         // Replace {username} placeholder in the pattern
         return str_replace('{username}', $username, $config['url_pattern']);
@@ -76,7 +92,7 @@ class SocialLinksService
     /**
      * Get the icon component name for a platform
      *
-     * Returns the Blade icon component name (e.g., 'fab-twitter', 'heroicon-o-link')
+     * Returns a Blade component name (e.g., 'franken-social-icon::github', 'lucide-cloud')
      * or null if no icon is configured.
      */
     public function getIcon(string $platform): ?string
@@ -100,6 +116,19 @@ class SocialLinksService
         // Generate default placeholder from URL pattern
         if (! empty($config['url_pattern'])) {
             $pattern = $config['url_pattern'];
+
+            if ($this->requiresFullUrl($pattern)) {
+                return 'https://example.com';
+            }
+
+            if (str_starts_with($pattern, 'mailto:')) {
+                return 'name@example.com';
+            }
+
+            if (str_starts_with($pattern, 'tel:')) {
+                return '+1 555 123 4567';
+            }
+
             // Replace {username} with example
             return str_replace('{username}', 'username', $pattern) . ' or @username';
         }
@@ -127,6 +156,20 @@ class SocialLinksService
             return true;
         }
 
+        $pattern = $this->getPlatform($platform)['url_pattern'] ?? '';
+
+        if ($this->requiresFullUrl($pattern)) {
+            return 'Please enter a full URL, starting with https://.';
+        }
+
+        if (str_starts_with($pattern, 'mailto:')) {
+            return filter_var($value, FILTER_VALIDATE_EMAIL) ? true : 'Please enter a valid email address.';
+        }
+
+        if (str_starts_with($pattern, 'tel:')) {
+            return preg_match('/^\+?[\d\s().\-]{3,30}$/', $value) ? true : 'Please enter a valid phone number.';
+        }
+
         // Validate username format (alphanumeric, underscores, hyphens, dots, @)
         $username = ltrim($value, '@');
         if (! preg_match('/^[\w\-.]+$/u', $username)) {
@@ -150,6 +193,14 @@ class SocialLinksService
     }
 
     /**
+     * Check if a URL pattern is only the username placeholder, so the value itself must be the URL
+     */
+    protected function requiresFullUrl(string $pattern): bool
+    {
+        return $pattern === '{username}';
+    }
+
+    /**
      * Extract username from a URL if possible
      *
      * Attempts to parse the URL and extract the username portion.
@@ -166,8 +217,11 @@ class SocialLinksService
             return $url;
         }
 
+        $originalUrl = $url;
+        $url = $this->normalizeHost($url);
+
         // Convert pattern to regex
-        $pattern = preg_quote($config['url_pattern'], '/');
+        $pattern = preg_quote($this->normalizeHost($config['url_pattern']), '/');
         $pattern = str_replace('\{username\}', '([^\/\?]+)', $pattern);
 
         // Support both http and https
@@ -181,59 +235,55 @@ class SocialLinksService
             return $matches[1];
         }
 
-        return $url;
+        return $originalUrl;
+    }
+
+    /**
+     * Drop "www." and treat twitter.com as x.com, so saved links match either form
+     */
+    protected function normalizeHost(string $url): string
+    {
+        return (string) preg_replace(['/^(https?:\/\/)www\./i', '/^(https?:\/\/)twitter\.com/i'], ['$1', '$1x.com'], $url);
     }
 
     /**
      * Get the default platform configurations
      *
+     * Every network in daikazu/social-links is included, so new ones appear when that
+     * package is updated. It also takes over from a fallback once it adds that network.
+     *
      * @return array<string, array{label: string, url_pattern: string, icon: string|null, placeholder?: string}>
      */
     protected function getDefaultPlatforms(): array
     {
+        $platforms = [];
+
+        foreach (SocialNetwork::cases() as $network) {
+            $platforms[$network->value] = [
+                'label'       => $network->label(),
+                'url_pattern' => str_replace('<profileName>', '{username}', $network->getUrlPattern()),
+                'icon'        => self::ICON_PREFIX . '::' . $network->value,
+            ];
+        }
+
+        // Saved Discord values are invite codes, not the user IDs social-links expects
+        $platforms['discord'] = [
+            ...$platforms['discord'],
+            'url_pattern' => 'https://discord.gg/{username}',
+            'placeholder' => 'Invite code or https://discord.gg/...',
+        ];
+
+        return $platforms + $this->getFallbackPlatforms();
+    }
+
+    /**
+     * Platforms that daikazu/social-links does not provide yet
+     *
+     * @return array<string, array{label: string, url_pattern: string, icon: string|null, placeholder?: string}>
+     */
+    protected function getFallbackPlatforms(): array
+    {
         return [
-            'twitter' => [
-                'label'       => 'Twitter / X',
-                'url_pattern' => 'https://twitter.com/{username}',
-                'icon'        => 'lucide-twitter',
-                'placeholder' => '@username or https://twitter.com/username',
-            ],
-            'github' => [
-                'label'       => 'GitHub',
-                'url_pattern' => 'https://github.com/{username}',
-                'icon'        => 'lucide-github',
-                'placeholder' => 'username or https://github.com/username',
-            ],
-            'linkedin' => [
-                'label'       => 'LinkedIn',
-                'url_pattern' => 'https://linkedin.com/in/{username}',
-                'icon'        => 'lucide-linkedin',
-                'placeholder' => 'username or https://linkedin.com/in/username',
-            ],
-            'facebook' => [
-                'label'       => 'Facebook',
-                'url_pattern' => 'https://facebook.com/{username}',
-                'icon'        => 'lucide-facebook',
-                'placeholder' => 'username or https://facebook.com/username',
-            ],
-            'instagram' => [
-                'label'       => 'Instagram',
-                'url_pattern' => 'https://instagram.com/{username}',
-                'icon'        => 'lucide-instagram',
-                'placeholder' => '@username or https://instagram.com/username',
-            ],
-            'youtube' => [
-                'label'       => 'YouTube',
-                'url_pattern' => 'https://youtube.com/@{username}',
-                'icon'        => 'lucide-youtube',
-                'placeholder' => '@username or https://youtube.com/@username',
-            ],
-            'tiktok' => [
-                'label'       => 'TikTok',
-                'url_pattern' => 'https://tiktok.com/@{username}',
-                'icon'        => 'lucide-music',
-                'placeholder' => '@username or https://tiktok.com/@username',
-            ],
             'mastodon' => [
                 'label'       => 'Mastodon',
                 'url_pattern' => 'https://mastodon.social/@{username}',
@@ -251,18 +301,6 @@ class SocialLinksService
                 'url_pattern' => 'https://threads.net/@{username}',
                 'icon'        => 'lucide-at-sign',
                 'placeholder' => '@username or https://threads.net/@username',
-            ],
-            'discord' => [
-                'label'       => 'Discord',
-                'url_pattern' => 'https://discord.gg/{username}',
-                'icon'        => 'lucide-message-square',
-                'placeholder' => 'Invite code or https://discord.gg/...',
-            ],
-            'twitch' => [
-                'label'       => 'Twitch',
-                'url_pattern' => 'https://twitch.tv/{username}',
-                'icon'        => 'lucide-twitch',
-                'placeholder' => 'username or https://twitch.tv/username',
             ],
             'dribbble' => [
                 'label'       => 'Dribbble',
@@ -299,18 +337,6 @@ class SocialLinksService
                 'url_pattern' => 'https://codepen.io/{username}',
                 'icon'        => 'lucide-codepen',
                 'placeholder' => 'username or https://codepen.io/username',
-            ],
-            'pinterest' => [
-                'label'       => 'Pinterest',
-                'url_pattern' => 'https://pinterest.com/{username}',
-                'icon'        => 'lucide-pin',
-                'placeholder' => 'username or https://pinterest.com/username',
-            ],
-            'reddit' => [
-                'label'       => 'Reddit',
-                'url_pattern' => 'https://reddit.com/user/{username}',
-                'icon'        => 'lucide-message-circle',
-                'placeholder' => 'username or https://reddit.com/user/username',
             ],
         ];
     }

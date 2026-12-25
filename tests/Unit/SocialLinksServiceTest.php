@@ -1,6 +1,8 @@
 <?php
 
+use Daikazu\SocialLinks\Enums\SocialNetwork;
 use FrankenCms\Services\SocialLinksService;
+use Illuminate\Support\Facades\Blade;
 
 describe('SocialLinksService', function () {
 
@@ -54,7 +56,7 @@ describe('SocialLinksService', function () {
             $options = $this->service->getPlatformOptions();
 
             expect($options)->toBeArray();
-            expect($options['twitter'])->toBe('Twitter / X');
+            expect($options['twitter'])->toBe('Twitter');
             expect($options['github'])->toBe('GitHub');
             expect($options['linkedin'])->toBe('LinkedIn');
         });
@@ -67,9 +69,9 @@ describe('SocialLinksService', function () {
             $twitter = $this->service->getPlatform('twitter');
 
             expect($twitter)->toBeArray();
-            expect($twitter['label'])->toBe('Twitter / X');
-            expect($twitter['url_pattern'])->toBe('https://twitter.com/{username}');
-            expect($twitter['icon'])->toBe('lucide-twitter');
+            expect($twitter['label'])->toBe('Twitter');
+            expect($twitter['url_pattern'])->toBe('https://x.com/{username}');
+            expect($twitter['icon'])->toBe('franken-social-icon::twitter');
         });
 
         it('returns null for invalid platform', function () {
@@ -97,19 +99,19 @@ describe('SocialLinksService', function () {
         it('constructs URL from username using pattern', function () {
             $url = $this->service->resolveUrl('twitter', 'johndoe');
 
-            expect($url)->toBe('https://twitter.com/johndoe');
+            expect($url)->toBe('https://x.com/johndoe');
         });
 
         it('removes @ prefix from usernames', function () {
             $url = $this->service->resolveUrl('twitter', '@johndoe');
 
-            expect($url)->toBe('https://twitter.com/johndoe');
+            expect($url)->toBe('https://x.com/johndoe');
         });
 
         it('handles @ in YouTube URL pattern correctly', function () {
             $url = $this->service->resolveUrl('youtube', 'mychannel');
 
-            expect($url)->toBe('https://youtube.com/@mychannel');
+            expect($url)->toBe('https://www.youtube.com/@mychannel');
         });
 
         it('returns null for empty value', function () {
@@ -126,13 +128,13 @@ describe('SocialLinksService', function () {
 
         it('works for all default platforms', function () {
             $testCases = [
-                'twitter'       => ['johndoe', 'https://twitter.com/johndoe'],
+                'twitter'       => ['johndoe', 'https://x.com/johndoe'],
                 'github'        => ['johndoe', 'https://github.com/johndoe'],
-                'linkedin'      => ['johndoe', 'https://linkedin.com/in/johndoe'],
-                'youtube'       => ['channel', 'https://youtube.com/@channel'],
-                'tiktok'        => ['user', 'https://tiktok.com/@user'],
+                'linkedin'      => ['johndoe', 'https://www.linkedin.com/in/johndoe'],
+                'youtube'       => ['channel', 'https://www.youtube.com/@channel'],
+                'tiktok'        => ['user', 'https://www.tiktok.com/@user'],
                 'bluesky'       => ['user.bsky.social', 'https://bsky.app/profile/user.bsky.social'],
-                'reddit'        => ['user', 'https://reddit.com/user/user'],
+                'reddit'        => ['user', 'https://www.reddit.com/user/user'],
                 'stackoverflow' => ['12345', 'https://stackoverflow.com/users/12345'],
             ];
 
@@ -149,13 +151,13 @@ describe('SocialLinksService', function () {
         it('returns icon for valid platform', function () {
             $icon = $this->service->getIcon('twitter');
 
-            expect($icon)->toBe('lucide-twitter');
+            expect($icon)->toBe('franken-social-icon::twitter');
         });
 
         it('returns icon for github', function () {
             $icon = $this->service->getIcon('github');
 
-            expect($icon)->toBe('lucide-github');
+            expect($icon)->toBe('franken-social-icon::github');
         });
 
         it('returns null for invalid platform', function () {
@@ -169,13 +171,12 @@ describe('SocialLinksService', function () {
     describe('getPlaceholder', function () {
 
         it('returns custom placeholder when set', function () {
-            $placeholder = $this->service->getPlaceholder('twitter');
+            $placeholder = $this->service->getPlaceholder('discord');
 
-            expect($placeholder)->toBe('@username or https://twitter.com/username');
+            expect($placeholder)->toBe('Invite code or https://discord.gg/...');
         });
 
         it('returns default placeholder for platform without custom one', function () {
-            // Even though all default platforms have placeholders, test the fallback logic
             $placeholder = $this->service->getPlaceholder('github');
 
             expect($placeholder)->toContain('username');
@@ -309,6 +310,70 @@ describe('SocialLinksService', function () {
             $result = $this->service->extractUsername('nonexistent', $url);
 
             expect($result)->toBe($url);
+        });
+
+    });
+
+    describe('social-links package', function () {
+
+        it('includes every network from the package', function () {
+            expect($this->service->getPlatforms())
+                ->toHaveKeys(array_column(SocialNetwork::cases(), 'value'));
+        });
+
+        it('renders an icon with the given class for every default platform', function () {
+            foreach (array_keys($this->service->getPlatforms()) as $platform) {
+                $html = Blade::render(
+                    '<x-dynamic-component :component="$icon" class="size-4" />',
+                    ['icon' => $this->service->getIcon($platform)],
+                );
+
+                expect($html)
+                    ->toContain('<svg')
+                    ->toMatch('/class="[^"]*size-4/', "Failed for platform: {$platform}");
+            }
+        });
+
+        it('fills package icons with the current text color', function () {
+            expect(Blade::render('<x-franken-social-icon::github class="size-4" />'))
+                ->toContain('class="fill-current size-4"');
+        });
+
+        it('leaves the package component classes alone', function () {
+            expect(Blade::render('<x-social-links::social-link platform="github" name="me" icon-styles="size-9" />'))
+                ->toContain('class="size-9"');
+        });
+
+        it('keeps treating Discord values as invite codes', function () {
+            expect($this->service->resolveUrl('discord', 'abc123'))->toBe('https://discord.gg/abc123');
+        });
+
+        it('extracts usernames from saved links with older hosts', function (string $platform, string $url) {
+            expect($this->service->extractUsername($platform, $url))->toBe('johndoe');
+        })->with([
+            ['x', 'https://twitter.com/johndoe'],
+            ['twitter', 'https://x.com/johndoe'],
+            ['linkedin', 'https://linkedin.com/in/johndoe'],
+            ['linkedin', 'https://www.linkedin.com/in/johndoe'],
+        ]);
+
+        it('requires a full URL for platforms without their own', function () {
+            expect($this->service->validateValue('website', 'example.com'))->toContain('full URL')
+                ->and($this->service->validateValue('website', 'https://example.com'))->toBeTrue()
+                ->and($this->service->resolveUrl('website', 'javascript:alert(1)'))->toBeNull()
+                ->and($this->service->resolveUrl('website', 'https://example.com'))->toBe('https://example.com');
+        });
+
+        it('validates and links email addresses', function () {
+            expect($this->service->validateValue('email', 'me@example.com'))->toBeTrue()
+                ->and($this->service->validateValue('email', 'nope'))->toContain('valid email')
+                ->and($this->service->resolveUrl('email', 'me@example.com'))->toBe('mailto:me@example.com');
+        });
+
+        it('validates and links phone numbers', function () {
+            expect($this->service->validateValue('phone', '+1 (555) 123-4567'))->toBeTrue()
+                ->and($this->service->validateValue('phone', 'call me'))->toContain('valid phone')
+                ->and($this->service->resolveUrl('phone', '+1 (555) 123-4567'))->toBe('tel:+15551234567');
         });
 
     });
