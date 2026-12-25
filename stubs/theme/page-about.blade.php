@@ -248,9 +248,8 @@
                         )
                     </p>
 
-                    @frankenUrl('cta.button_url', ['label' => 'CTA Button URL', 'default' => '/contact'])
                     <a
-                        href="{{ $frankenFields['ctaButtonUrl'] ?? '/contact' }}"
+                        href="@frankenUrl('cta.button_url', ['label' => 'CTA Button URL', 'default' => '/contact'])"
                         class="inline-block rounded-lg bg-gradient-to-r from-lime-400 to-emerald-500 px-8 py-3 font-semibold text-slate-900 shadow-[0_0_20px_rgba(163,230,53,0.5)] transition-all duration-300 hover:scale-105 hover:shadow-[0_0_30px_rgba(163,230,53,0.8)]"
                     >
                         @frankenText('cta.button_text', ['label' => 'CTA Button Text', 'default' => 'Get in Touch'])
