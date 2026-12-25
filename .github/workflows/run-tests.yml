@@ -51,10 +51,7 @@ jobs:
 
       - name: Install dependencies
         run: |
-          # The advisory still lists every openspout 4.x release, but 4.33.1 has the fix and Filament needs 4.x.
-          # Remove the ignored ID and the openspout constraint once the advisory is corrected.
-          composer config --json policy.advisories.ignore-id '["PKSA-fzw3-cjhk-3239"]'
-          composer require "laravel/framework:${{ matrix.laravel }}" "orchestra/testbench:${{ matrix.testbench }}" "openspout/openspout:^4.33.1" --dev --no-interaction --no-update
+          composer require "laravel/framework:${{ matrix.laravel }}" "orchestra/testbench:${{ matrix.testbench }}" --dev --no-interaction --no-update
           composer update --${{ matrix.stability }} --prefer-dist --no-interaction
 
       - name: List Installed Dependencies
