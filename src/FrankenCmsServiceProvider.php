@@ -289,6 +289,11 @@ class FrankenCmsServiceProvider extends PackageServiceProvider
             )
                 ->loadedOnRequest(),
 
+            Css::make(
+                id: 'filament-enhanced-image',
+                path: __DIR__ . '/../resources/dist/filament-enhanced-image.css'
+            ),
+
         ], 'frankencms/franken-cms');
 
     }
