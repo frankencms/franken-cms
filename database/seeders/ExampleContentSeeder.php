@@ -8,9 +8,11 @@ use DOMDocument;
 use DOMNode;
 use FrankenCms\Enums\PostStatus;
 use FrankenCms\Models\Menu;
+use FrankenCms\Models\Page;
 use FrankenCms\Models\Post;
 use FrankenCms\Models\Taxonomy;
 use FrankenCms\Models\Term;
+use FrankenCms\Settings\ReadingSettings;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Str;
 
@@ -28,6 +30,9 @@ class ExampleContentSeeder extends Seeder
 
         // Create pages
         $this->createPages();
+
+        // Use them as the homepage and the posts page
+        $this->selectReadingPages();
 
         // Create blog posts
         $this->createBlogPosts($categories);
@@ -109,7 +114,7 @@ class ExampleContentSeeder extends Seeder
         $user = config('franken-cms.models.user')::first();
 
         // Home Page
-        Post::firstOrCreate(
+        Page::firstOrCreate(
             [
                 'post_type' => 'page',
                 'post_slug' => 'home',
@@ -140,7 +145,7 @@ class ExampleContentSeeder extends Seeder
         )->setMeta('template', 'page-home');
 
         // About Page
-        Post::firstOrCreate(
+        Page::firstOrCreate(
             [
                 'post_type' => 'page',
                 'post_slug' => 'about',
@@ -170,7 +175,7 @@ class ExampleContentSeeder extends Seeder
         )->setMeta('template', 'page-about');
 
         // Contact Page
-        Post::firstOrCreate(
+        Page::firstOrCreate(
             [
                 'post_type' => 'page',
                 'post_slug' => 'contact',
@@ -185,7 +190,7 @@ class ExampleContentSeeder extends Seeder
         )->setMeta('template', 'page-contact');
 
         // Blog Index Page
-        Post::firstOrCreate(
+        Page::firstOrCreate(
             [
                 'post_type' => 'page',
                 'post_slug' => 'blog',
@@ -198,6 +203,20 @@ class ExampleContentSeeder extends Seeder
                 'post_author_id'    => $user?->id,
             ]
         )->setMeta('template', 'page-blog');
+    }
+
+    /**
+     * Without these settings "/" shows the setup page and "/blog" has no posts to list.
+     * Choices the site already made are kept.
+     */
+    protected function selectReadingPages(): void
+    {
+        $settings = app(ReadingSettings::class);
+
+        $settings->home_page ??= 'home';
+        $settings->post_page ??= 'blog';
+
+        $settings->save();
     }
 
     protected function createBlogPosts(array $categories): void
@@ -266,16 +285,16 @@ class ExampleContentSeeder extends Seeder
         );
 
         // Get pages
-        $homePage = Post::where('post_slug', 'home')->first();
-        $aboutPage = Post::where('post_slug', 'about')->first();
-        $blogPage = Post::where('post_slug', 'blog')->first();
-        $contactPage = Post::where('post_slug', 'contact')->first();
+        $homePage = Page::where('post_slug', 'home')->first();
+        $aboutPage = Page::where('post_slug', 'about')->first();
+        $blogPage = Page::where('post_slug', 'blog')->first();
+        $contactPage = Page::where('post_slug', 'contact')->first();
 
         // Create menu structure
         $menuItems = [
             [
                 'label'         => 'Home',
-                'linkable_type' => Post::class,
+                'linkable_type' => Page::class,
                 'linkable_id'   => $homePage?->id,
                 'url'           => $homePage?->url,
                 'sort_order'    => 0,
@@ -283,7 +302,7 @@ class ExampleContentSeeder extends Seeder
             ],
             [
                 'label'         => 'About',
-                'linkable_type' => Post::class,
+                'linkable_type' => Page::class,
                 'linkable_id'   => $aboutPage?->id,
                 'url'           => $aboutPage?->url,
                 'sort_order'    => 1,
@@ -291,7 +310,7 @@ class ExampleContentSeeder extends Seeder
             ],
             [
                 'label'         => 'Blog',
-                'linkable_type' => Post::class,
+                'linkable_type' => Page::class,
                 'linkable_id'   => $blogPage?->id,
                 'url'           => $blogPage?->url,
                 'sort_order'    => 2,
@@ -299,7 +318,7 @@ class ExampleContentSeeder extends Seeder
             ],
             [
                 'label'         => 'Contact',
-                'linkable_type' => Post::class,
+                'linkable_type' => Page::class,
                 'linkable_id'   => $contactPage?->id,
                 'url'           => $contactPage?->url,
                 'sort_order'    => 3,

@@ -68,6 +68,9 @@ class FilamentFieldSchemaBuilder
                         }
                     }
                     $field->schema($schemaComponents);
+                } elseif ($method === 'itemLabel' && $this->isSchemaFieldName($value, $options)) {
+                    // Templates can't contain closures, so naming a schema field labels each item with its value
+                    $field->itemLabel(fn (array $state): ?string => is_scalar($state[$value] ?? null) ? (string) $state[$value] : null);
                 } else {
                     $field->{$method}($value);
                 }
@@ -78,6 +81,15 @@ class FilamentFieldSchemaBuilder
         $field = $this->applyTypeSpecificDefaults($field, $type, $name, $options);
 
         return $field;
+    }
+
+    /**
+     * Check whether a value is the name of a field in the options' schema
+     */
+    protected function isSchemaFieldName(mixed $value, array $options): bool
+    {
+        return is_string($value)
+            && in_array($value, array_column(array_filter($options['schema'] ?? [], is_array(...)), 'name'), true);
     }
 
     /**
