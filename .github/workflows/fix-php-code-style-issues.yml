@@ -4,6 +4,8 @@ on:
   push:
     paths:
       - '**.php'
+      - 'pint.json'
+      - '.github/workflows/fix-php-code-style-issues.yml'
 
 permissions:
   contents: write
@@ -14,25 +16,33 @@ jobs:
     timeout-minutes: 5
 
     steps:
+      # The token is kept out of reach until the commit step
       - name: Checkout code
         uses: actions/checkout@v7
         with:
           ref: ${{ github.head_ref }}
+          persist-credentials: false
 
-      - name: Setup PHP
+      # Only a pinned Pint is installed, because this job can write to the repository
+      - name: Setup PHP and Pint
         uses: shivammathur/setup-php@v2
         with:
           php-version: '8.4'
           coverage: none
-
-      - name: Install composer dependencies
-        uses: ramsey/composer-install@v4
+          tools: pint:1.33.0
 
       # The Blade rule in pint.json needs Node.js, which the runner provides
       - name: Fix PHP code style issues
-        run: vendor/bin/pint
+        run: pint
+
+      - name: Allow git to push
+        run: gh auth setup-git
+        env:
+          GH_TOKEN: ${{ github.token }}
 
       - name: Commit changes
         uses: stefanzweifel/git-auto-commit-action@v5
         with:
           commit_message: Fix styling
+        env:
+          GH_TOKEN: ${{ github.token }}
