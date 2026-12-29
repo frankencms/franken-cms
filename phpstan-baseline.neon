@@ -1,0 +1,1009 @@
+parameters:
+	ignoreErrors:
+		-
+			message: '#^Called ''env'' outside of the config directory which returns null when the config is cached, use ''config''\.$#'
+			identifier: larastan.noEnvCallsOutsideOfConfig
+			count: 9
+			path: config/franken-cms.php
+
+		-
+			message: '#^Class App\\Models\\User not found\.$#'
+			identifier: class.notFound
+			count: 1
+			path: config/franken-cms.php
+
+		-
+			message: '#^Access to an undefined property FrankenCms\\Models\\Term\:\:\$taxonomy_id\.$#'
+			identifier: property.notFound
+			count: 1
+			path: database/factories/TermFactory.php
+
+		-
+			message: '''
+				#^Call to deprecated method nullableTimestamps\(\) of class Illuminate\\Database\\Schema\\Blueprint\:
+				Use the `timestamps\(\)` method instead\.$#
+			'''
+			identifier: method.deprecated
+			count: 1
+			path: database/migrations/12_create_media_table.php
+
+		-
+			message: '#^Access to an undefined property FrankenCms\\Models\\Page\:\:\$url\.$#'
+			identifier: property.notFound
+			count: 4
+			path: database/seeders/ExampleContentSeeder.php
+
+		-
+			message: '#^Access to an undefined property FrankenCms\\Models\\MenuItem\:\:\$label\.$#'
+			identifier: property.notFound
+			count: 3
+			path: src/Commands/MigrateMenuLinksCommand.php
+
+		-
+			message: '#^Access to an undefined property FrankenCms\\Models\\MenuItem\:\:\$linkable_id\.$#'
+			identifier: property.notFound
+			count: 2
+			path: src/Commands/MigrateMenuLinksCommand.php
+
+		-
+			message: '#^Access to an undefined property FrankenCms\\Models\\MenuItem\:\:\$linkable_type\.$#'
+			identifier: property.notFound
+			count: 2
+			path: src/Commands/MigrateMenuLinksCommand.php
+
+		-
+			message: '#^Access to an undefined property FrankenCms\\Models\\MenuItem\:\:\$url\.$#'
+			identifier: property.notFound
+			count: 1
+			path: src/Commands/MigrateMenuLinksCommand.php
+
+		-
+			message: '#^Access to an undefined property FrankenCms\\Models\\Page\:\:\$post_title\.$#'
+			identifier: property.notFound
+			count: 1
+			path: src/Commands/MigrateMenuLinksCommand.php
+
+		-
+			message: '#^Access to an undefined property FrankenCms\\Models\\Post\:\:\$post_title\.$#'
+			identifier: property.notFound
+			count: 1
+			path: src/Commands/MigrateMenuLinksCommand.php
+
+		-
+			message: '#^Method FrankenCms\\Enums\\DateFormat\:\:getDescription\(\) never returns null so it can be removed from the return type\.$#'
+			identifier: return.unusedType
+			count: 1
+			path: src/Enums/DateFormat.php
+
+		-
+			message: '#^Method FrankenCms\\Enums\\DateFormat\:\:getLabel\(\) never returns null so it can be removed from the return type\.$#'
+			identifier: return.unusedType
+			count: 1
+			path: src/Enums/DateFormat.php
+
+		-
+			message: '#^Method FrankenCms\\Enums\\DayOfWeek\:\:getLabel\(\) never returns null so it can be removed from the return type\.$#'
+			identifier: return.unusedType
+			count: 1
+			path: src/Enums/DayOfWeek.php
+
+		-
+			message: '#^Method FrankenCms\\Enums\\LinkTargets\:\:getLabel\(\) never returns Illuminate\\Contracts\\Support\\Htmlable so it can be removed from the return type\.$#'
+			identifier: return.unusedType
+			count: 1
+			path: src/Enums/LinkTargets.php
+
+		-
+			message: '#^Method FrankenCms\\Enums\\LinkTargets\:\:getLabel\(\) never returns null so it can be removed from the return type\.$#'
+			identifier: return.unusedType
+			count: 1
+			path: src/Enums/LinkTargets.php
+
+		-
+			message: '#^Method FrankenCms\\Enums\\PermalinkStructure\:\:getDescription\(\) never returns null so it can be removed from the return type\.$#'
+			identifier: return.unusedType
+			count: 1
+			path: src/Enums/PermalinkStructure.php
+
+		-
+			message: '#^Method FrankenCms\\Enums\\PermalinkStructure\:\:getLabel\(\) never returns null so it can be removed from the return type\.$#'
+			identifier: return.unusedType
+			count: 1
+			path: src/Enums/PermalinkStructure.php
+
+		-
+			message: '#^Method FrankenCms\\Enums\\TimeFormat\:\:getDescription\(\) never returns null so it can be removed from the return type\.$#'
+			identifier: return.unusedType
+			count: 1
+			path: src/Enums/TimeFormat.php
+
+		-
+			message: '#^Method FrankenCms\\Enums\\TimeFormat\:\:getLabel\(\) never returns null so it can be removed from the return type\.$#'
+			identifier: return.unusedType
+			count: 1
+			path: src/Enums/TimeFormat.php
+
+		-
+			message: '#^Cannot call method getFirstMedia\(\) on class\-string\|object\.$#'
+			identifier: method.nonObject
+			count: 1
+			path: src/Filament/Actions/GenerateAltTextAction.php
+
+		-
+			message: '#^Cannot call method getFirstMedia\(\) on class\-string\|object\.$#'
+			identifier: method.nonObject
+			count: 1
+			path: src/Filament/Actions/GenerateImageTitleAction.php
+
+		-
+			message: '#^Expression on left side of \?\? is not nullable\.$#'
+			identifier: nullCoalesce.expr
+			count: 1
+			path: src/Filament/Plugins/RichEditor/EnhancedImageAction.php
+
+		-
+			message: '#^Unsafe usage of new static\(\)\.$#'
+			identifier: new.static
+			count: 1
+			path: src/Filament/Plugins/RichEditor/EnhancedImagePlugin.php
+
+		-
+			message: '''
+				#^Call to deprecated method form\(\) of class Filament\\Actions\\Action\:
+				Use `schema\(\)` instead\.$#
+			'''
+			identifier: method.deprecated
+			count: 1
+			path: src/Filament/Plugins/RichEditor/SourceCodePlugin.php
+
+		-
+			message: '#^Expression on left side of \?\? is not nullable\.$#'
+			identifier: nullCoalesce.expr
+			count: 1
+			path: src/Filament/Plugins/RichEditor/SourceCodePlugin.php
+
+		-
+			message: '#^Access to an undefined property FrankenCms\\Models\\Page\:\:\$url\.$#'
+			identifier: property.notFound
+			count: 1
+			path: src/Filament/Resources/Menus/Pages/ManageMenuItems.php
+
+		-
+			message: '#^Access to an undefined property FrankenCms\\Models\\Post\:\:\$url\.$#'
+			identifier: property.notFound
+			count: 1
+			path: src/Filament/Resources/Menus/Pages/ManageMenuItems.php
+
+		-
+			message: '#^Cannot access property \$name on Illuminate\\Database\\Eloquent\\Model\|int\|string\.$#'
+			identifier: property.nonObject
+			count: 1
+			path: src/Filament/Resources/Menus/Pages/ManageMenuItems.php
+
+		-
+			message: '#^Cannot call method allMenuItems\(\) on Illuminate\\Database\\Eloquent\\Model\|int\|string\.$#'
+			identifier: method.nonObject
+			count: 3
+			path: src/Filament/Resources/Menus/Pages/ManageMenuItems.php
+
+		-
+			message: '#^Cannot call method clearCache\(\) on Illuminate\\Database\\Eloquent\\Model\|int\|string\.$#'
+			identifier: method.nonObject
+			count: 1
+			path: src/Filament/Resources/Menus/Pages/ManageMenuItems.php
+
+		-
+			message: '#^Access to an undefined property FrankenCms\\Models\\Page\:\:\$post_title\.$#'
+			identifier: property.notFound
+			count: 1
+			path: src/Filament/Resources/Menus/Schemas/MenuItems.php
+
+		-
+			message: '#^Access to an undefined property FrankenCms\\Models\\Post\:\:\$post_title\.$#'
+			identifier: property.notFound
+			count: 1
+			path: src/Filament/Resources/Menus/Schemas/MenuItems.php
+
+		-
+			message: '#^Access to an undefined property FrankenCms\\Models\\Menu\:\:\$name\.$#'
+			identifier: property.notFound
+			count: 3
+			path: src/Filament/Resources/Menus/Schemas/MenusTable.php
+
+		-
+			message: '#^Access to an undefined property FrankenCms\\Models\\Menu\:\:\$slug\.$#'
+			identifier: property.notFound
+			count: 1
+			path: src/Filament/Resources/Menus/Schemas/MenusTable.php
+
+		-
+			message: '''
+				#^Call to deprecated method form\(\) of class Filament\\Actions\\Action\:
+				Use `schema\(\)` instead\.$#
+			'''
+			identifier: method.deprecated
+			count: 1
+			path: src/Filament/Resources/Menus/Schemas/MenusTable.php
+
+		-
+			message: '#^Cannot call method getFirstMedia\(\) on Illuminate\\Database\\Eloquent\\Model\|int\|string\.$#'
+			identifier: method.nonObject
+			count: 1
+			path: src/Filament/Resources/Page/Pages/EditPage.php
+
+		-
+			message: '#^Cannot call method hasMedia\(\) on Illuminate\\Database\\Eloquent\\Model\|int\|string\.$#'
+			identifier: method.nonObject
+			count: 1
+			path: src/Filament/Resources/Page/Pages/EditPage.php
+
+		-
+			message: '#^Access to an undefined property FrankenCms\\Models\\Page\|Illuminate\\Database\\Eloquent\\Collection\<int, FrankenCms\\Models\\Page\>\:\:\$post_slug\.$#'
+			identifier: property.notFound
+			count: 1
+			path: src/Filament/Resources/Page/Schemas/PageForm.php
+
+		-
+			message: '''
+				#^Call to deprecated method imageEditorAspectRatios\(\) of class Filament\\Forms\\Components\\FileUpload\:
+				Use `imageEditorAspectRatioOptions\(\)` instead\.$#
+			'''
+			identifier: method.deprecated
+			count: 2
+			path: src/Filament/Resources/Page/Schemas/PageForm.php
+
+		-
+			message: '#^Property FrankenCms\\Filament\\Resources\\Post\\Pages\\CreatePost\:\:\$featuredImageMetadata \(array\) in isset\(\) is not nullable\.$#'
+			identifier: isset.property
+			count: 1
+			path: src/Filament/Resources/Post/Pages/CreatePost.php
+
+		-
+			message: '#^Cannot call method getFirstMedia\(\) on Illuminate\\Database\\Eloquent\\Model\|int\|string\.$#'
+			identifier: method.nonObject
+			count: 1
+			path: src/Filament/Resources/Post/Pages/EditPost.php
+
+		-
+			message: '#^Cannot call method hasMedia\(\) on Illuminate\\Database\\Eloquent\\Model\|int\|string\.$#'
+			identifier: method.nonObject
+			count: 1
+			path: src/Filament/Resources/Post/Pages/EditPost.php
+
+		-
+			message: '#^Property FrankenCms\\Filament\\Resources\\Post\\Pages\\EditPost\:\:\$featuredImageMetadata \(array\) in isset\(\) is not nullable\.$#'
+			identifier: isset.property
+			count: 1
+			path: src/Filament/Resources/Post/Pages/EditPost.php
+
+		-
+			message: '''
+				#^Call to deprecated method imageEditorAspectRatios\(\) of class Filament\\Forms\\Components\\FileUpload\:
+				Use `imageEditorAspectRatioOptions\(\)` instead\.$#
+			'''
+			identifier: method.deprecated
+			count: 3
+			path: src/Filament/Resources/Post/Schemas/PostForm.php
+
+		-
+			message: '#^Parameter \#1 \$attributes of static method Illuminate\\Database\\Eloquent\\Builder\<FrankenCms\\Models\\Term\>\:\:create\(\) expects array\<model property of FrankenCms\\Models\\Term, mixed\>, array given\.$#'
+			identifier: argument.type
+			count: 2
+			path: src/Filament/Resources/Post/Schemas/PostForm.php
+
+		-
+			message: '''
+				#^Call to static method make\(\) on deprecated class Filament\\Tables\\Columns\\BooleanColumn\:
+				Use `IconColumn` with the `boolean\(\)` method instead\.$#
+			'''
+			identifier: staticMethod.deprecatedClass
+			count: 1
+			path: src/Filament/Resources/Taxonomy/Schemas/TaxonomyTable.php
+
+		-
+			message: '#^Property FrankenCms\\Http\\Controllers\\PostController\:\:\$contentResolver is never read, only written\.$#'
+			identifier: property.onlyWritten
+			count: 1
+			path: src/Http/Controllers/PostController.php
+
+		-
+			message: '#^Property FrankenCms\\Http\\Controllers\\RouteController\:\:\$routeHandler is never read, only written\.$#'
+			identifier: property.onlyWritten
+			count: 1
+			path: src/Http/Controllers/RouteController.php
+
+		-
+			message: '#^Relation ''author'' is not found in FrankenCms\\Models\\Post model\.$#'
+			identifier: larastan.relationExistence
+			count: 1
+			path: src/Http/Controllers/RouteController.php
+
+		-
+			message: '#^Relation ''categories'' is not found in FrankenCms\\Models\\Post model\.$#'
+			identifier: larastan.relationExistence
+			count: 1
+			path: src/Http/Controllers/RouteController.php
+
+		-
+			message: '#^Using nullsafe property access "\?\-\>template" on left side of \?\? is unnecessary\. Use \-\> instead\.$#'
+			identifier: nullsafe.neverNull
+			count: 1
+			path: src/Http/Controllers/RouteController.php
+
+		-
+			message: '#^Access to an undefined property FrankenCms\\Models\\Post\:\:\$post_slug\.$#'
+			identifier: property.notFound
+			count: 1
+			path: src/Http/Middleware/AddSeoDefaults.php
+
+		-
+			message: '#^Access to an undefined property FrankenCms\\Models\\Post\:\:\$post_type\.$#'
+			identifier: property.notFound
+			count: 1
+			path: src/Http/Middleware/AddSeoDefaults.php
+
+		-
+			message: '#^Trait FrankenCms\\Livewire\\Concerns\\InteractsWithFrankenPage is used zero times and is not analysed\.$#'
+			identifier: trait.unused
+			count: 1
+			path: src/Livewire/Concerns/InteractsWithFrankenPage.php
+
+		-
+			message: '#^Access to an undefined property FrankenCms\\Models\\Menu\:\:\$is_active\.$#'
+			identifier: property.notFound
+			count: 1
+			path: src/Models/Menu.php
+
+		-
+			message: '#^Access to an undefined property FrankenCms\\Models\\Menu\:\:\$slug\.$#'
+			identifier: property.notFound
+			count: 2
+			path: src/Models/Menu.php
+
+		-
+			message: '#^Access to an undefined property FrankenCms\\Models\\MenuItem\:\:\$additional_data\.$#'
+			identifier: property.notFound
+			count: 1
+			path: src/Models/Menu.php
+
+		-
+			message: '#^Access to an undefined property FrankenCms\\Models\\MenuItem\:\:\$label\.$#'
+			identifier: property.notFound
+			count: 1
+			path: src/Models/Menu.php
+
+		-
+			message: '#^Access to an undefined property FrankenCms\\Models\\MenuItem\:\:\$target\.$#'
+			identifier: property.notFound
+			count: 1
+			path: src/Models/Menu.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$additional_data\.$#'
+			identifier: property.notFound
+			count: 1
+			path: src/Models/Menu.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$id\.$#'
+			identifier: property.notFound
+			count: 1
+			path: src/Models/Menu.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$is_active\.$#'
+			identifier: property.notFound
+			count: 1
+			path: src/Models/Menu.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$label\.$#'
+			identifier: property.notFound
+			count: 1
+			path: src/Models/Menu.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$linkable_id\.$#'
+			identifier: property.notFound
+			count: 1
+			path: src/Models/Menu.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$linkable_type\.$#'
+			identifier: property.notFound
+			count: 1
+			path: src/Models/Menu.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$parent_id\.$#'
+			identifier: property.notFound
+			count: 2
+			path: src/Models/Menu.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$route_name\.$#'
+			identifier: property.notFound
+			count: 1
+			path: src/Models/Menu.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$route_parameters\.$#'
+			identifier: property.notFound
+			count: 1
+			path: src/Models/Menu.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$sort_order\.$#'
+			identifier: property.notFound
+			count: 1
+			path: src/Models/Menu.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$target\.$#'
+			identifier: property.notFound
+			count: 1
+			path: src/Models/Menu.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$url\.$#'
+			identifier: property.notFound
+			count: 1
+			path: src/Models/Menu.php
+
+		-
+			message: '#^Call to an undefined method Illuminate\\Database\\Eloquent\\Relations\\Relation\<\*, \*, \*\>\:\:morphWith\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: src/Models/Menu.php
+
+		-
+			message: '#^Parameter \#1 \$item of method FrankenCms\\Models\\Menu\:\:buildItemWithChildren\(\) expects FrankenCms\\Models\\MenuItem, Illuminate\\Database\\Eloquent\\Model given\.$#'
+			identifier: argument.type
+			count: 1
+			path: src/Models/Menu.php
+
+		-
+			message: '#^Access to an undefined property FrankenCms\\Models\\MenuItem\:\:\$route_name\.$#'
+			identifier: property.notFound
+			count: 1
+			path: src/Models/MenuItem.php
+
+		-
+			message: '#^Access to an undefined property FrankenCms\\Models\\MenuItem\:\:\$url\.$#'
+			identifier: property.notFound
+			count: 1
+			path: src/Models/MenuItem.php
+
+		-
+			message: '#^Access to an undefined property FrankenCms\\Models\\Post\:\:\$url\.$#'
+			identifier: property.notFound
+			count: 1
+			path: src/Models/MenuItem.php
+
+		-
+			message: '#^Call to an undefined method Illuminate\\Database\\Eloquent\\Model\:\:clearCache\(\)\.$#'
+			identifier: method.notFound
+			count: 2
+			path: src/Models/MenuItem.php
+
+		-
+			message: '#^Instanceof between Illuminate\\Database\\Eloquent\\Model\|null and FrankenCms\\Models\\Page will always evaluate to false\.$#'
+			identifier: instanceof.alwaysFalse
+			count: 1
+			path: src/Models/MenuItem.php
+
+		-
+			message: '#^Property ''custom_fields'' does not exist in model\.$#'
+			identifier: rules.modelAppends
+			count: 1
+			path: src/Models/Page.php
+
+		-
+			message: '#^Property ''template'' does not exist in model\.$#'
+			identifier: rules.modelAppends
+			count: 1
+			path: src/Models/Page.php
+
+		-
+			message: '#^Relation ''meta'' is not found in FrankenCms\\Models\\Page model\.$#'
+			identifier: larastan.relationExistence
+			count: 1
+			path: src/Models/Page.php
+
+		-
+			message: '#^Access to an undefined property FrankenCms\\Models\\Post\:\:\$created_at\.$#'
+			identifier: property.notFound
+			count: 6
+			path: src/Models/Post.php
+
+		-
+			message: '#^Access to an undefined property FrankenCms\\Models\\Post\:\:\$parent\.$#'
+			identifier: property.notFound
+			count: 1
+			path: src/Models/Post.php
+
+		-
+			message: '#^Access to an undefined property FrankenCms\\Models\\Post\:\:\$parent_id\.$#'
+			identifier: property.notFound
+			count: 1
+			path: src/Models/Post.php
+
+		-
+			message: '#^Access to an undefined property FrankenCms\\Models\\Post\:\:\$post_content\.$#'
+			identifier: property.notFound
+			count: 1
+			path: src/Models/Post.php
+
+		-
+			message: '#^Access to an undefined property FrankenCms\\Models\\Post\:\:\$post_published_at\.$#'
+			identifier: property.notFound
+			count: 2
+			path: src/Models/Post.php
+
+		-
+			message: '#^Access to an undefined property FrankenCms\\Models\\Post\:\:\$post_slug\.$#'
+			identifier: property.notFound
+			count: 3
+			path: src/Models/Post.php
+
+		-
+			message: '#^Access to an undefined property FrankenCms\\Models\\Post\:\:\$post_status\.$#'
+			identifier: property.notFound
+			count: 1
+			path: src/Models/Post.php
+
+		-
+			message: '#^Access to an undefined property FrankenCms\\Models\\Post\:\:\$post_type\.$#'
+			identifier: property.notFound
+			count: 1
+			path: src/Models/Post.php
+
+		-
+			message: '#^Call to an undefined method Spatie\\Image\\Drivers\\ImageDriver\:\:performOnCollections\(\)\.$#'
+			identifier: method.notFound
+			count: 8
+			path: src/Models/Post.php
+
+		-
+			message: '#^Call to an undefined method Spatie\\Image\\Drivers\\ImageDriver\:\:withResponsiveImages\(\)\.$#'
+			identifier: method.notFound
+			count: 4
+			path: src/Models/Post.php
+
+		-
+			message: '#^Parameter \#2 \$replace of function str_replace expects array\<string\>\|string, array\<int, mixed\> given\.$#'
+			identifier: argument.type
+			count: 1
+			path: src/Models/Post.php
+
+		-
+			message: '#^Property ''custom_fields'' does not exist in model\.$#'
+			identifier: rules.modelAppends
+			count: 1
+			path: src/Models/Post.php
+
+		-
+			message: '#^Property ''template'' does not exist in model\.$#'
+			identifier: rules.modelAppends
+			count: 1
+			path: src/Models/Post.php
+
+		-
+			message: '#^Relation ''meta'' is not found in FrankenCms\\Models\\Post model\.$#'
+			identifier: larastan.relationExistence
+			count: 1
+			path: src/Models/Post.php
+
+		-
+			message: '#^PHPDoc type array\<int, string\> of property FrankenCms\\Models\\Postmeta\:\:\$fillable is not covariant with PHPDoc type list\<string\> of overridden property Illuminate\\Database\\Eloquent\\Model\:\:\$fillable\.$#'
+			identifier: property.phpDocType
+			count: 1
+			path: src/Models/Postmeta.php
+
+		-
+			message: '#^Call to an undefined method Spatie\\Image\\Drivers\\ImageDriver\:\:performOnCollections\(\)\.$#'
+			identifier: method.notFound
+			count: 5
+			path: src/Models/SiteSettingsMedia.php
+
+		-
+			message: '#^Access to an undefined property FrankenCms\\Models\\Term\:\:\$slug\.$#'
+			identifier: property.notFound
+			count: 1
+			path: src/Models/Term.php
+
+		-
+			message: '#^Property ''url'' does not exist in model\.$#'
+			identifier: rules.modelAppends
+			count: 1
+			path: src/Models/Term.php
+
+		-
+			message: '#^Relation ''taxonomy'' is not found in FrankenCms\\Models\\Term model\.$#'
+			identifier: larastan.relationExistence
+			count: 1
+			path: src/Models/Term.php
+
+		-
+			message: '#^Access to an undefined property FrankenCms\\Models\\UserBio\:\:\$social_links\.$#'
+			identifier: property.notFound
+			count: 1
+			path: src/Models/UserBio.php
+
+		-
+			message: '#^Call to an undefined method Spatie\\Image\\Drivers\\ImageDriver\:\:performOnCollections\(\)\.$#'
+			identifier: method.notFound
+			count: 2
+			path: src/Models/UserBio.php
+
+		-
+			message: '#^Method FrankenCms\\Models\\UserBio\:\:getSocialLinks\(\) should return Illuminate\\Support\\Collection\<int, array\{platform\: string, value\: string, url\: string\|null, label\: string, icon\: string\|null\}\> but returns Illuminate\\Support\\Collection\<int, array\{platform\: \(int\|string\), value\: mixed, url\: mixed, label\: string, icon\: string\|null\}\>\.$#'
+			identifier: return.type
+			count: 1
+			path: src/Models/UserBio.php
+
+		-
+			message: '#^Method FrankenCms\\Models\\UserBio\:\:getSocialLinks\(\) should return Illuminate\\Support\\Collection\<int, array\{platform\: string, value\: string, url\: string\|null, label\: string, icon\: string\|null\}\> but returns Illuminate\\Support\\Collection\<int, array\{platform\: mixed, value\: mixed, url\: string\|null, label\: string, icon\: string\|null\}\>\.$#'
+			identifier: return.type
+			count: 1
+			path: src/Models/UserBio.php
+
+		-
+			message: '#^PHPDoc type array\<int, string\> of property FrankenCms\\Models\\Usermeta\:\:\$fillable is not covariant with PHPDoc type list\<string\> of overridden property Illuminate\\Database\\Eloquent\\Model\:\:\$fillable\.$#'
+			identifier: property.phpDocType
+			count: 1
+			path: src/Models/Usermeta.php
+
+		-
+			message: '#^Access to an undefined property FrankenCms\\Models\\Page\:\:\$parent_id\.$#'
+			identifier: property.notFound
+			count: 1
+			path: src/Observers/PageObserver.php
+
+		-
+			message: '#^Access to an undefined property FrankenCms\\Models\\Page\:\:\$post_slug\.$#'
+			identifier: property.notFound
+			count: 1
+			path: src/Observers/PageObserver.php
+
+		-
+			message: '#^Access to an undefined property FrankenCms\\Models\\Page\:\:\$route_name\.$#'
+			identifier: property.notFound
+			count: 3
+			path: src/Observers/PageObserver.php
+
+		-
+			message: '#^Access to an undefined property FrankenCms\\Models\\Post\:\:\$post_type\.$#'
+			identifier: property.notFound
+			count: 4
+			path: src/Observers/PostObserver.php
+
+		-
+			message: '#^Access to an undefined property FrankenCms\\Models\\Post\:\:\$route_name\.$#'
+			identifier: property.notFound
+			count: 2
+			path: src/Observers/PostObserver.php
+
+		-
+			message: '#^Access to an undefined property FrankenCms\\Models\\Post\:\:\$post_type\.$#'
+			identifier: property.notFound
+			count: 1
+			path: src/OgImage/OgImageFeature.php
+
+		-
+			message: '#^Offset ''max_tokens'' on array\{enabled_key\: ''alt_text_enabled'', prompt_key\: ''alt_text_prompt'', context\: ''media'', supports_vision\: true, max_tokens\: 2000\}\|array\{enabled_key\: ''blog_post_enabled'', prompt_key\: ''blog_post_prompt'', context\: ''post'', supports_vision\: false, max_tokens\: 3000\}\|array\{enabled_key\: ''blog_post_title…'', prompt_key\: ''blog_post_title…'', context\: ''post'', supports_vision\: false, max_tokens\: 2000\}\|array\{enabled_key\: ''image_title_enabled'', prompt_key\: ''image_title_prompt'', context\: ''media'', supports_vision\: true, max_tokens\: 2000\}\|array\{enabled_key\: ''seo_description…'', prompt_key\: ''seo_description…'', context\: ''all'', supports_vision\: false, max_tokens\: 2000\}\|array\{enabled_key\: ''seo_title_enabled'', prompt_key\: ''seo_title_prompt'', context\: ''all'', supports_vision\: false, max_tokens\: 2000\}\|array\{enabled_key\: ''teaser_enabled'', prompt_key\: ''teaser_prompt'', context\: ''post'', supports_vision\: false, max_tokens\: 2000\} on left side of \?\? always exists and is not nullable\.$#'
+			identifier: nullCoalesce.offset
+			count: 2
+			path: src/Prompts/PromptManager.php
+
+		-
+			message: '#^Offset ''supports_vision'' on array\{enabled_key\: ''alt_text_enabled'', prompt_key\: ''alt_text_prompt'', context\: ''media'', supports_vision\: true, max_tokens\: 2000\}\|array\{enabled_key\: ''blog_post_enabled'', prompt_key\: ''blog_post_prompt'', context\: ''post'', supports_vision\: false, max_tokens\: 3000\}\|array\{enabled_key\: ''blog_post_title…'', prompt_key\: ''blog_post_title…'', context\: ''post'', supports_vision\: false, max_tokens\: 2000\}\|array\{enabled_key\: ''image_title_enabled'', prompt_key\: ''image_title_prompt'', context\: ''media'', supports_vision\: true, max_tokens\: 2000\}\|array\{enabled_key\: ''seo_description…'', prompt_key\: ''seo_description…'', context\: ''all'', supports_vision\: false, max_tokens\: 2000\}\|array\{enabled_key\: ''seo_title_enabled'', prompt_key\: ''seo_title_prompt'', context\: ''all'', supports_vision\: false, max_tokens\: 2000\}\|array\{enabled_key\: ''teaser_enabled'', prompt_key\: ''teaser_prompt'', context\: ''post'', supports_vision\: false, max_tokens\: 2000\} on left side of \?\? always exists and is not nullable\.$#'
+			identifier: nullCoalesce.offset
+			count: 2
+			path: src/Prompts/PromptManager.php
+
+		-
+			message: '#^Call to static method table\(\) on an unknown class FrankenCms\\Rules\\DB\.$#'
+			identifier: class.notFound
+			count: 1
+			path: src/Rules/UniquePostSlug.php
+
+		-
+			message: '#^Access to an undefined property FrankenCms\\Models\\Page\:\:\$post_title\.$#'
+			identifier: property.notFound
+			count: 2
+			path: src/Services/BreadcrumbService.php
+
+		-
+			message: '#^Access to an undefined property FrankenCms\\Models\\Post\:\:\$post_title\.$#'
+			identifier: property.notFound
+			count: 1
+			path: src/Services/BreadcrumbService.php
+
+		-
+			message: '#^Access to an undefined property FrankenCms\\Models\\Taxonomy\:\:\$name\.$#'
+			identifier: property.notFound
+			count: 1
+			path: src/Services/BreadcrumbService.php
+
+		-
+			message: '#^Access to an undefined property FrankenCms\\Models\\Term\:\:\$name\.$#'
+			identifier: property.notFound
+			count: 1
+			path: src/Services/BreadcrumbService.php
+
+		-
+			message: '#^Access to an undefined property FrankenCms\\Models\\Term\:\:\$slug\.$#'
+			identifier: property.notFound
+			count: 1
+			path: src/Services/BreadcrumbService.php
+
+		-
+			message: '#^Access to an undefined property FrankenCms\\Models\\Page\:\:\$post_status\.$#'
+			identifier: property.notFound
+			count: 1
+			path: src/Services/ContentResolver.php
+
+		-
+			message: '#^Access to an undefined property FrankenCms\\Models\\Post\:\:\$post_slug\.$#'
+			identifier: property.notFound
+			count: 1
+			path: src/Services/ContentResolver.php
+
+		-
+			message: '#^Access to an undefined property FrankenCms\\Models\\Post\:\:\$post_type\.$#'
+			identifier: property.notFound
+			count: 1
+			path: src/Services/ContentResolver.php
+
+		-
+			message: '#^Parameter \#1 \$page of static method FrankenCms\\Services\\TemplateResolver\:\:resolve\(\) expects FrankenCms\\Models\\Page, FrankenCms\\Models\\Post given\.$#'
+			identifier: argument.type
+			count: 1
+			path: src/Services/ContentResolver.php
+
+		-
+			message: '#^Relation ''parent'' is not found in FrankenCms\\Models\\Page model\.$#'
+			identifier: larastan.relationExistence
+			count: 2
+			path: src/Services/ContentResolver.php
+
+		-
+			message: '#^Relation ''parent'' is not found in FrankenCms\\Models\\Post model\.$#'
+			identifier: larastan.relationExistence
+			count: 1
+			path: src/Services/ContentResolver.php
+
+		-
+			message: '#^Access to an undefined property FrankenCms\\Models\\Post\:\:\$post_content\.$#'
+			identifier: property.notFound
+			count: 1
+			path: src/Services/FeedService.php
+
+		-
+			message: '#^Relation ''author'' is not found in FrankenCms\\Models\\Post model\.$#'
+			identifier: larastan.relationExistence
+			count: 1
+			path: src/Services/FeedService.php
+
+		-
+			message: '#^Relation ''categories'' is not found in FrankenCms\\Models\\Post model\.$#'
+			identifier: larastan.relationExistence
+			count: 1
+			path: src/Services/FeedService.php
+
+		-
+			message: '#^Relation ''tags'' is not found in FrankenCms\\Models\\Post model\.$#'
+			identifier: larastan.relationExistence
+			count: 1
+			path: src/Services/FeedService.php
+
+		-
+			message: '#^Left side of && is always true\.$#'
+			identifier: booleanAnd.leftAlwaysTrue
+			count: 1
+			path: src/Services/FieldRenderers/MediaImageFieldRenderer.php
+
+		-
+			message: '#^Instanceof between array\<mixed, mixed\> and Filament\\Schemas\\Components\\Component will always evaluate to false\.$#'
+			identifier: instanceof.alwaysFalse
+			count: 1
+			path: src/Services/FilamentFieldSchemaBuilder.php
+
+		-
+			message: '#^Access to an undefined property FrankenCms\\Models\\Post\:\:\$route_name\.$#'
+			identifier: property.notFound
+			count: 1
+			path: src/Services/PageRouteService.php
+
+		-
+			message: '#^Access to an undefined property FrankenCms\\Models\\Post\|Illuminate\\Database\\Eloquent\\Collection\<int, FrankenCms\\Models\\Post\>\:\:\$post_slug\.$#'
+			identifier: property.notFound
+			count: 2
+			path: src/Services/PageRouteService.php
+
+		-
+			message: '#^Parameter \#1 \$callback of method Illuminate\\Database\\Eloquent\\Collection\<int,FrankenCms\\Models\\Post\>\:\:map\(\) contains unresolvable type\.$#'
+			identifier: argument.unresolvableType
+			count: 1
+			path: src/Services/PageRouteService.php
+
+		-
+			message: '#^Relation ''author'' is not found in FrankenCms\\Models\\Post model\.$#'
+			identifier: larastan.relationExistence
+			count: 1
+			path: src/Services/PageRouteService.php
+
+		-
+			message: '#^Relation ''categories'' is not found in FrankenCms\\Models\\Post model\.$#'
+			identifier: larastan.relationExistence
+			count: 1
+			path: src/Services/PageRouteService.php
+
+		-
+			message: '#^Access to an undefined property FrankenCms\\Models\\Post\:\:\$post_slug\.$#'
+			identifier: property.notFound
+			count: 2
+			path: src/Services/SeoService.php
+
+		-
+			message: '#^Access to an undefined property FrankenCms\\Models\\Post\:\:\$post_title\.$#'
+			identifier: property.notFound
+			count: 2
+			path: src/Services/SeoService.php
+
+		-
+			message: '#^Access to an undefined property FrankenCms\\Models\\Post\:\:\$post_type\.$#'
+			identifier: property.notFound
+			count: 2
+			path: src/Services/SeoService.php
+
+		-
+			message: '#^Access to an undefined property FrankenCms\\Models\\Post\:\:\$url\.$#'
+			identifier: property.notFound
+			count: 1
+			path: src/Services/SeoService.php
+
+		-
+			message: '#^Using nullsafe property access "\?\-\>post_title" on left side of \?\? is unnecessary\. Use \-\> instead\.$#'
+			identifier: nullsafe.neverNull
+			count: 2
+			path: src/Services/SeoService.php
+
+		-
+			message: '#^Using nullsafe property access "\?\-\>url" on left side of \?\? is unnecessary\. Use \-\> instead\.$#'
+			identifier: nullsafe.neverNull
+			count: 1
+			path: src/Services/SeoService.php
+
+		-
+			message: '#^Access to an undefined property FrankenCms\\Models\\Post\:\:\$post_title\.$#'
+			identifier: property.notFound
+			count: 1
+			path: src/Services/SitemapService.php
+
+		-
+			message: '#^Access to an undefined property FrankenCms\\Models\\Post\:\:\$post_type\.$#'
+			identifier: property.notFound
+			count: 1
+			path: src/Services/SitemapService.php
+
+		-
+			message: '#^Access to an undefined property FrankenCms\\Models\\Post\:\:\$url\.$#'
+			identifier: property.notFound
+			count: 1
+			path: src/Services/SitemapService.php
+
+		-
+			message: '#^Relation ''author'' is not found in FrankenCms\\Models\\Post model\.$#'
+			identifier: larastan.relationExistence
+			count: 2
+			path: src/Services/SitemapService.php
+
+		-
+			message: '#^Relation ''meta'' is not found in FrankenCms\\Models\\Post model\.$#'
+			identifier: larastan.relationExistence
+			count: 2
+			path: src/Services/SitemapService.php
+
+		-
+			message: '''
+				#^Call to deprecated method postfix\(\) of class Filament\\Forms\\Components\\TextInput\:
+				Use `suffix\(\)` instead\.$#
+			'''
+			identifier: method.deprecated
+			count: 6
+			path: src/SettingsTabs/MediaSettingsTabProvider.php
+
+		-
+			message: '''
+				#^Call to deprecated method imageEditorAspectRatios\(\) of class Filament\\Forms\\Components\\FileUpload\:
+				Use `imageEditorAspectRatioOptions\(\)` instead\.$#
+			'''
+			identifier: method.deprecated
+			count: 1
+			path: src/SettingsTabs/ReadingSettingsTabProvider.php
+
+		-
+			message: '''
+				#^Call to deprecated method postfix\(\) of class Filament\\Forms\\Components\\TextInput\:
+				Use `suffix\(\)` instead\.$#
+			'''
+			identifier: method.deprecated
+			count: 2
+			path: src/SettingsTabs/ReadingSettingsTabProvider.php
+
+		-
+			message: '#^Anonymous function never returns null so it can be removed from the return type\.$#'
+			identifier: return.unusedType
+			count: 1
+			path: src/SettingsTabs/RobotsSettingsTabProvider.php
+
+		-
+			message: '''
+				#^Call to deprecated method imageEditorAspectRatios\(\) of class Filament\\Forms\\Components\\FileUpload\:
+				Use `imageEditorAspectRatioOptions\(\)` instead\.$#
+			'''
+			identifier: method.deprecated
+			count: 2
+			path: src/SettingsTabs/SeoSettingsTabProvider.php
+
+		-
+			message: '#^Anonymous function never returns null so it can be removed from the return type\.$#'
+			identifier: return.unusedType
+			count: 1
+			path: src/SettingsTabs/StackSettingsTabProvider.php
+
+		-
+			message: '#^Trait FrankenCms\\Traits\\HasBio is used zero times and is not analysed\.$#'
+			identifier: trait.unused
+			count: 1
+			path: src/Traits/HasBio.php
+
+		-
+			message: '#^Property FrankenCms\\Models\\Post\:\:\$metaFillable \(array\) on left side of \?\? is not nullable\.$#'
+			identifier: nullCoalesce.property
+			count: 1
+			path: src/Traits/HasMeta.php
+
+		-
+			message: '#^Using nullsafe property access "\?\-\>name" on left side of \?\? is unnecessary\. Use \-\> instead\.$#'
+			identifier: nullsafe.neverNull
+			count: 1
+			path: src/Traits/HasPermalinkUrl.php
+
+		-
+			message: '#^Unsafe usage of new static\(\)\.$#'
+			identifier: new.static
+			count: 1
+			path: src/ValueObjects/FieldType.php
+
+		-
+			message: '#^Access to an undefined property FrankenCms\\Models\\Post\:\:\$post_slug\.$#'
+			identifier: property.notFound
+			count: 1
+			path: src/View/Components/Breadcrumbs.php
+
+		-
+			message: '#^Access to an undefined property FrankenCms\\Models\\Post\:\:\$post_type\.$#'
+			identifier: property.notFound
+			count: 1
+			path: src/View/Components/Breadcrumbs.php
+
+		-
+			message: '#^Parameter \#1 \$view of function view expects view\-string\|null, string given\.$#'
+			identifier: argument.type
+			count: 1
+			path: src/View/Components/CmsField.php
+
+		-
+			message: '#^Parameter \#1 \$view of function view expects view\-string\|null, string given\.$#'
+			identifier: argument.type
+			count: 1
+			path: src/View/Components/CmsPost.php
+
+		-
+			message: '#^Access to an undefined property FrankenCms\\Models\\Post\:\:\$custom_fields\.$#'
+			identifier: property.notFound
+			count: 1
+			path: src/helpers.php

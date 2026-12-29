@@ -80,7 +80,7 @@
                         </a>
 
                         <a
-                            href="@frankenUrl('hero.secondary_cta_url', ['label' => 'Secondary Button URL', 'default' => '#about'])"
+                            href="@frankenUrl('hero.secondary_cta_url', ['label' => 'Secondary Button URL', 'default' => '/about'])"
                             class="group relative inline-flex items-center justify-center overflow-hidden rounded-xl border-2 border-cyan-400/50 bg-cyan-500/10 px-10 py-4 text-base font-bold text-cyan-300 shadow-xl shadow-cyan-500/30 backdrop-blur-sm transition-all duration-300 hover:scale-105 hover:border-cyan-400 hover:bg-cyan-500/20 hover:text-cyan-200 hover:shadow-2xl hover:shadow-cyan-400/50 md:text-lg"
                         >
                             <span class="relative z-10">

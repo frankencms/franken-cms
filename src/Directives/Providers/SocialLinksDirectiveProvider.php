@@ -20,12 +20,8 @@ class SocialLinksDirectiveProvider
     /**
      * Register the @frankenSocialLinks directive
      *
-     * Usage:
-     *
-     *   @frankenSocialLinks($authorBio)
-     *       <a href="{{ $socialLink['url'] }}">{{ $socialLink['label'] }}</a>
-     *
-     *   @endFrankenSocialLinks
+     * Wrap the markup for one link in "@frankenSocialLinks($authorBio)" and "@endFrankenSocialLinks",
+     * for example: <a href="{{ $socialLink['url'] }}">{{ $socialLink['label'] }}</a>
      *
      * Available $socialLink properties:
      *   - platform: The platform key (e.g., 'twitter', 'github')

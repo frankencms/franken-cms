@@ -68,10 +68,23 @@ it('uses the example button links without printing them on the page', function (
 
     $this->get('/')
         ->assertSee('href="#features"', false)
-        ->assertSee('href="#about"', false)
+        ->assertSee('id="features"', false)
         ->assertDontSeeText('#features')
-        ->assertDontSeeText('#about');
+        ->assertDontSeeText('/about')
+        ->assertSeeInOrder(['href="/about"', 'Learn More'], false);
 });
+
+it('fills in every field of the example pages', function (string $url, array $texts) {
+    seedExampleContent();
+
+    // Empty fields are printed as [% field.name %]
+    $this->get($url)->assertOk()->assertDontSee('[%', false)->assertSee($texts);
+})->with([
+    'home'    => ['/', ['Editable Templates', 'Contact Us']],
+    'about'   => ['/about', ['Craftsmanship', 'Igor', 'Get in Touch']],
+    'contact' => ['/contact', []],
+    'blog'    => ['/blog', []],
+]);
 
 it('selects the example home and blog pages in the reading settings', function () {
     seedExampleContent();

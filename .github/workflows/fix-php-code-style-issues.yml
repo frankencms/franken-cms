@@ -4,6 +4,8 @@ on:
   push:
     paths:
       - '**.php'
+      - 'pint.json'
+      - '.github/workflows/fix-php-code-style-issues.yml'
 
 permissions:
   contents: write
@@ -14,15 +16,44 @@ jobs:
     timeout-minutes: 5
 
     steps:
+      # The token is kept out of reach until the commit step
       - name: Checkout code
         uses: actions/checkout@v7
         with:
           ref: ${{ github.head_ref }}
+          persist-credentials: false
+
+      - name: Setup PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.4'
+          coverage: none
+
+      # Only a pinned Pint is installed, because this job can write to the repository.
+      # The standalone pint.phar doesn't include the Blade rule.
+      - name: Install Pint
+        run: composer require --working-dir="$RUNNER_TEMP" --no-plugins --no-scripts laravel/pint:1.33.0
+
+      # The Blade rule in pint.json runs Prettier, with Bun because there is a bun.lock
+      - name: Setup Bun
+        uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.5.0
+
+      - name: Install Prettier
+        run: bun install --frozen-lockfile --ignore-scripts
 
       - name: Fix PHP code style issues
-        uses: aglipanci/laravel-pint-action@2.6
+        run: $RUNNER_TEMP/vendor/bin/pint
+
+      - name: Allow git to push
+        run: gh auth setup-git
+        env:
+          GH_TOKEN: ${{ github.token }}
 
       - name: Commit changes
         uses: stefanzweifel/git-auto-commit-action@v5
         with:
           commit_message: Fix styling
+        env:
+          GH_TOKEN: ${{ github.token }}
