@@ -10,8 +10,6 @@ A WordPress alternative for Laravel. Powered by FilamentPHP and the TALL stack.
 
 Franken CMS gives you content management — posts, pages, taxonomies, menus, SEO, and a template field system — as a Laravel package. Build your app your way without being locked into a rigid structure.
 
-> **Beta** — Franken CMS is in active development. APIs may change before the stable release.
-
 ## Documentation
 
 Full documentation is available at **[frankencms.com](https://frankencms.com)**.
@@ -20,8 +18,8 @@ Full documentation is available at **[frankencms.com](https://frankencms.com)**.
 
 ### Requirements
 
-- PHP 8.2+
-- Laravel 11+
+- PHP 8.4+
+- Laravel 13
 - FilamentPHP v5 ([installation guide](https://filamentphp.com/docs))
 
 ### Installation
@@ -80,7 +78,7 @@ CMS_AI_ENABLE_OLLAMA=true
 
 With the SDK installed and at least one provider configured, go to **CMS Settings → Igor** in the Filament admin panel and toggle Igor on. AI features activate only when all three are true: the SDK is installed, a provider has credentials, and the toggle is enabled.
 
-> **Note:** API keys are no longer stored in the database. If you're upgrading from an older Franken CMS version, remove any stale `cms_ai.api_key` row from your settings table (or run `php artisan migrate:fresh`) and set the key in `.env` instead.
+> **Note:** API keys are no longer stored in the database. If you're upgrading from an older Franken CMS version, remove any stale `cms_ai.api_key` row from your settings table and set the key in `.env` instead.
 
 ### Text and image engines
 
@@ -296,7 +294,7 @@ See [CHANGELOG](CHANGELOG.md) for version history.
 
 ## Contributing
 
-See [CONTRIBUTING](CONTRIBUTING.md) for details.
+Bug reports and pull requests are welcome on [GitHub](https://github.com/frankencms/franken-cms/issues).
 
 ## Security
 
@@ -309,4 +307,4 @@ Please review [our security policy](../../security/policy) on how to report secu
 
 ## License
 
-The MIT License (MIT). See [License File](LICENSE.md) for more information.
+Franken CMS is source-available under the [PolyForm Shield License 1.0.0](LICENSE.md).

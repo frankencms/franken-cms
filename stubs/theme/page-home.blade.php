@@ -67,11 +67,9 @@
                     </p>
 
                     {{-- Electric CTA buttons with lightning bolt energy --}}
-                    @frankenUrl('hero.primary_cta_url', ['label' => 'Primary Button URL', 'default' => '#features'])
-                    @frankenUrl('hero.secondary_cta_url', ['label' => 'Secondary Button URL', 'default' => '#about'])
                     <div class="flex flex-wrap justify-center gap-4 md:gap-6">
                         <a
-                            href="{{ $frankenFields['heroPrimaryCtaUrl'] ?? '#features' }}"
+                            href="@frankenUrl('hero.primary_cta_url', ['label' => 'Primary Button URL', 'default' => '#features'])"
                             class="group relative inline-flex items-center justify-center overflow-hidden rounded-xl bg-gradient-to-r from-lime-500 to-emerald-500 px-10 py-4 text-base font-bold text-black shadow-2xl shadow-lime-500/50 transition-all duration-300 hover:scale-105 hover:shadow-[0_0_40px_rgba(163,230,53,0.8)] hover:shadow-lime-400/80 md:text-lg"
                         >
                             <span class="relative z-10">
@@ -82,7 +80,7 @@
                         </a>
 
                         <a
-                            href="{{ $frankenFields['heroSecondaryCtaUrl'] ?? '#about' }}"
+                            href="@frankenUrl('hero.secondary_cta_url', ['label' => 'Secondary Button URL', 'default' => '#about'])"
                             class="group relative inline-flex items-center justify-center overflow-hidden rounded-xl border-2 border-cyan-400/50 bg-cyan-500/10 px-10 py-4 text-base font-bold text-cyan-300 shadow-xl shadow-cyan-500/30 backdrop-blur-sm transition-all duration-300 hover:scale-105 hover:border-cyan-400 hover:bg-cyan-500/20 hover:text-cyan-200 hover:shadow-2xl hover:shadow-cyan-400/50 md:text-lg"
                         >
                             <span class="relative z-10">
@@ -227,9 +225,8 @@
                     </p>
 
                     {{-- High-voltage CTA button with electric pulse --}}
-                    @frankenUrl('cta.button_url', ['label' => 'CTA Button URL', 'default' => '/contact'])
                     <a
-                        href="{{ $frankenFields['ctaButtonUrl'] ?? '/contact' }}"
+                        href="@frankenUrl('cta.button_url', ['label' => 'CTA Button URL', 'default' => '/contact'])"
                         class="group relative inline-flex items-center justify-center overflow-hidden rounded-xl bg-gradient-to-r from-lime-400 to-emerald-400 px-12 py-5 text-lg font-bold text-black shadow-2xl shadow-lime-500/40 transition-all duration-300 hover:scale-105 hover:shadow-[0_0_50px_rgba(163,230,53,0.9)] hover:shadow-lime-400/70 md:text-xl"
                     >
                         <span class="relative z-10">
