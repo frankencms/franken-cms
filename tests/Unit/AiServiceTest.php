@@ -159,7 +159,7 @@ describe('streaming', function () {
 
         $this->service->generate(
             'generate_blog_post',
-            ['title'           => 'Coffee', 'focus' => '', 'audience' => '', 'content' => ''],
+            ['title' => 'Coffee', 'focus' => '', 'audience' => '', 'content' => ''],
             fn (string $chunk) => null
         );
     })->throws(Exception::class, 'returned no content');
