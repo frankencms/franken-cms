@@ -113,6 +113,8 @@ PHP;
 
                 if ($__rHasItems) {
                     foreach ($__rItems as $__rIndex => $item) {
+                        // Missing keys read as null, so optional fields can be left empty
+                        $franken = new \Illuminate\Support\Fluent(collect($item)->all());
             ?>
 PHP;
     }
@@ -130,7 +132,7 @@ PHP;
                     echo 'No items in repeater: ' . e($__rName);
                     echo '</div>';
                 }
-                unset($__rName, $__rOpts, $__rVar, $__rValue, $__rItems, $__rHasItems, $__rIndex, $item, $__showPlaceholder);
+                unset($__rName, $__rOpts, $__rVar, $__rValue, $__rItems, $__rHasItems, $__rIndex, $item, $franken, $__showPlaceholder);
             ?>
 PHP;
     }

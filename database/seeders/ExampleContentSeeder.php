@@ -128,12 +128,35 @@ class ExampleContentSeeder extends Seeder
                             'subtitle'           => 'A modern content management system built with Laravel and FilamentPHP',
                             'primary_cta_url'    => '#features',
                             'primary_cta_text'   => 'Get Started',
-                            'secondary_cta_url'  => '#about',
+                            'secondary_cta_url'  => '/about',
                             'secondary_cta_text' => 'Learn More',
                         ],
                         'features' => [
                             'title'    => 'Features',
                             'subtitle' => 'Everything you need to build amazing content-driven websites',
+                            'items'    => [
+                                [
+                                    'icon'        => '📝',
+                                    'title'       => 'Posts and Pages',
+                                    'description' => 'Write, schedule and publish content from a Filament admin panel.',
+                                ],
+                                [
+                                    'icon'        => '🧩',
+                                    'title'       => 'Editable Templates',
+                                    'description' => 'Add a directive to a Blade template and its field appears in the page editor.',
+                                ],
+                                [
+                                    'icon'        => '🧭',
+                                    'title'       => 'Menus and Categories',
+                                    'description' => 'Organise your site with menus, categories and tags.',
+                                ],
+                            ],
+                        ],
+                        'cta' => [
+                            'title'       => 'Ready to bring your site to life?',
+                            'description' => 'Edit this page in the admin panel to make it your own.',
+                            'button_url'  => '/contact',
+                            'button_text' => 'Contact Us',
                         ],
                     ],
                 ],
@@ -165,6 +188,46 @@ class ExampleContentSeeder extends Seeder
                         'story' => [
                             'title'   => 'Our Story',
                             'content' => $this->htmlToTiptap('<p>FrankenCMS was born from a simple idea: content management doesn\'t have to be complicated. We saw developers struggling with bloated CMSs that were either too restrictive or too complex.</p><p>By combining Laravel\'s robust framework with FilamentPHP\'s beautiful admin interface, we created a CMS that\'s both powerful and delightful to use.</p>'),
+                        ],
+                        'values' => [
+                            'title' => 'Our Values',
+                            'items' => [
+                                [
+                                    'icon'        => '🎯',
+                                    'title'       => 'Simplicity',
+                                    'description' => 'Managing content should be easy to learn and quick to do.',
+                                ],
+                                [
+                                    'icon'        => '🔧',
+                                    'title'       => 'Flexibility',
+                                    'description' => 'Your templates decide how the site looks and what can be edited.',
+                                ],
+                                [
+                                    'icon'        => '⚡',
+                                    'title'       => 'Craftsmanship',
+                                    'description' => 'Good tools are assembled with care, one part at a time.',
+                                ],
+                            ],
+                        ],
+                        'team' => [
+                            'title'    => 'Meet the Team',
+                            'subtitle' => 'The minds behind the monster',
+                            'members'  => [
+                                [
+                                    'name' => 'Dr. Frankenstein',
+                                    'role' => 'Founder',
+                                ],
+                                [
+                                    'name' => 'Igor',
+                                    'role' => 'Laboratory Assistant',
+                                ],
+                            ],
+                        ],
+                        'cta' => [
+                            'title'       => 'Want to know more?',
+                            'description' => 'Send us a message and Igor will deliver it to the laboratory.',
+                            'button_url'  => '/contact',
+                            'button_text' => 'Get in Touch',
                         ],
                     ],
                 ],
