@@ -34,7 +34,15 @@ jobs:
       - name: Install Pint
         run: composer require --working-dir="$RUNNER_TEMP" --no-plugins --no-scripts laravel/pint:1.33.0
 
-      # The Blade rule in pint.json needs Node.js, which the runner provides
+      # The Blade rule in pint.json runs Prettier, with Bun because there is a bun.lock
+      - name: Setup Bun
+        uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.5.0
+
+      - name: Install Prettier
+        run: bun install --frozen-lockfile --ignore-scripts
+
       - name: Fix PHP code style issues
         run: $RUNNER_TEMP/vendor/bin/pint
 
